@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none';" />
+  <title>A Máquina Mente — Hub de Soluções Abertas</title>
+  <meta name="description" content="Ferramentas gratuitas, permanentes e de código aberto para profissionais, autônomos e pequenos negócios no Brasil. Agenda pública de produção e diagnóstico sob medida." />
+  <meta name="theme-color" content="#1E4976" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <script src="./theme-init.js"></script>
+  <link rel="stylesheet" href="./src/styles/main.css" />
+</head>
+<body>
+  <!-- Fail-Closed Runtime Error Surface -->
+  <div id="runtime-error-banner" class="runtime-error-banner" role="alert" hidden>
+    <div class="runtime-error-inner">
+      <span>Erro de execução detectado na página:</span>
+      <span id="runtime-error-message"></span>
+    </div>
+  </div>
+
+  <!-- Persistent Top Navigation & 3-Way Theme Control -->
+  <header class="site-header" id="topo">
+    <div class="header-inner">
+      <a href="#topo" class="brand-block" aria-label="A Máquina Mente — Ir para o início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <path d="M14 17h7M17.5 14v7"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">A Máquina Mente</span>
+          <span class="brand-descriptor">Soluções abertas para problemas reais</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#ferramentas" class="nav-link" data-nav-link="ferramentas" aria-current="true">Ferramentas</a>
+        <a href="#agenda-publica" class="nav-link" data-nav-link="agenda-publica">Agenda Pública</a>
+        <a href="#servicos-sob-medida" class="nav-link" data-nav-link="servicos-sob-medida">Serviços Sob Medida</a>
+        <a href="#apoiar" class="nav-link" data-nav-link="apoiar">Apoiar</a>
+      </nav>
+
+      <div class="segmented-bar" role="group" aria-label="Tema de aparência">
+        <button type="button" class="segmented-btn" data-theme-option="light" aria-pressed="false">Claro</button>
+        <button type="button" class="segmented-btn" data-theme-option="dark" aria-pressed="false">Escuro</button>
+        <button type="button" class="segmented-btn" data-theme-option="system" aria-pressed="true">Sistema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell-container">
+    <!-- Concise Purpose Header -->
+    <section class="hub-intro" aria-label="Apresentação do Hub">
+      <div class="hub-intro-grid">
+        <div>
+          <span class="status-pill status-pill--accent">Hub Público de Código Aberto · Brasil</span>
+          <h1 class="intro-headline">Software útil, gratuito e permanente para destravar o trabalho real.</h1>
+          <p class="intro-lead">
+            Construído para profissionais, autônomos e pequenos negócios no Brasil: use ferramentas abertas direto no navegador sem cadastro, acompanhe e vote nos próximos lançamentos, ou faça uma triagem objetiva para demandas próprias da sua operação.
+          </p>
+        </div>
+        <div class="intro-pillars-card" aria-label="Compromissos do ecossistema">
+          <div class="intro-pillar-row">
+            <span class="step-badge" aria-hidden="true">1</span>
+            <div><strong>Uso imediato e sem travas:</strong> zero conta, zero mensalidade e processamento local sempre que possível.</div>
+          </div>
+          <div class="intro-pillar-row">
+            <span class="step-badge" aria-hidden="true">2</span>
+            <div><strong>Fila coletiva guiada por votos:</strong> prioridades abertas decididas nos comentários do YouTube e no Telegram.</div>
+          </div>
+          <div class="intro-pillar-row">
+            <span class="step-badge" aria-hidden="true">3</span>
+            <div><strong>Escopo fechado para empresas:</strong> gargalos privados resolvidos sob contrato claro, sem promessas vagas.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: Catálogo de Soluções Abertas -->
+    <section id="ferramentas" class="hub-section" aria-labelledby="heading-ferramentas">
+      <div class="section-header">
+        <div class="section-title-group">
+          <div class="section-eyebrow">1 · Catálogo de Soluções Abertas</div>
+          <h2 id="heading-ferramentas" class="section-heading">Ferramentas Prontas para Uso</h2>
+          <p class="section-subtitle">
+            Soluções permanentes sob licença MIT, sem anúncios, sem rastreadores e sem links intermediários que expiram depois.
+          </p>
+        </div>
+      </div>
+
+      <!-- Catalog Search & Status Filter -->
+      <div class="catalog-toolbar" role="search" aria-label="Filtrar catálogo e agenda de ferramentas">
+        <div class="search-field-wrap">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input
+            type="search"
+            id="catalog-search-input"
+            class="search-input"
+            placeholder="Buscar por problema, formato ou ferramenta (ex.: QR Code, Excel, XML, PDF, etiquetas)..."
+            aria-label="Buscar ferramentas por palavra-chave"
+            autocomplete="off"
+          />
+          <button type="button" id="catalog-search-clear" class="search-clear-btn" aria-label="Limpar texto da busca" hidden>×</button>
+        </div>
+
+        <div class="segmented-bar" role="group" aria-label="Filtrar por disponibilidade">
+          <button type="button" class="segmented-btn" data-catalog-status="all" aria-pressed="true">Todas</button>
+          <button type="button" class="segmented-btn" data-catalog-status="available" aria-pressed="false">Disponíveis agora</button>
+          <button type="button" class="segmented-btn" data-catalog-status="upcoming" aria-pressed="false">Em breve</button>
+        </div>
+      </div>
+
+      <!-- Featured Launch Card (#1 — Disponível agora) -->
+      <article id="featured-tool-card" class="card featured-launch-card" aria-labelledby="featured-tool-title">
+        <div class="featured-grid">
+          <div class="featured-main">
+            <div class="pill-row">
+              <span class="status-pill status-pill--ok"><span class="status-dot" aria-hidden="true"></span>Disponível agora</span>
+              <span class="status-pill">100% Offline no Navegador</span>
+              <span class="status-pill">Código Aberto (MIT)</span>
+              <span class="status-pill">Zero Redirecionamento</span>
+            </div>
+
+            <div class="featured-title-row">
+              <span class="project-id-tag">#1</span>
+              <h3 id="featured-tool-title" class="featured-title">Gerador Permanente de QR Code Estático (Sem PIX)</h3>
+            </div>
+
+            <p class="featured-summary">
+              Gera códigos QR estáticos que gravam o destino final diretamente na imagem segundo a norma <code>ISO/IEC 18004</code> (<strong>URL</strong>, <strong>WhatsApp</strong>, <strong>Wi-Fi</strong>, <strong>vCard 3.0</strong> e <strong>Texto Simples</strong>). Inclui verificação automática de segurança para impressão (contraste e zona de silêncio) e exportação vetorial em <code>SVG</code>, <code>PNG</code> e <code>PDF</code> — sem propagandas, sem servidores intermediários e sem risco de o código parar de funcionar depois de impresso em embalagens, cardápios ou cartões.
+            </p>
+
+            <div class="featured-actions">
+              <button
+                type="button"
+                class="btn btn-primary"
+                data-route-modal="open-tool-1"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+                Abrir ferramenta
+              </button>
+
+              <button
+                type="button"
+                class="btn"
+                data-route-modal="github-tool-1"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+                Ver código no GitHub
+              </button>
+
+              <button
+                type="button"
+                class="btn"
+                data-route-modal="video-tool-1"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                Assistir ao vídeo do projeto
+              </button>
+            </div>
+
+            <!-- Expandable "Como usar sem instalar" Accordion -->
+            <div class="howto-accordion">
+              <button
+                type="button"
+                id="howto-toggle-btn"
+                class="howto-trigger"
+                aria-expanded="false"
+                aria-controls="howto-panel-1"
+              >
+                <span class="howto-trigger-left">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                  </svg>
+                  Como usar sem instalar (3 passos rápidos)
+                </span>
+                <svg class="howto-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div id="howto-panel-1" class="howto-panel" hidden>
+                <ol class="howto-steps">
+                  <li class="howto-step">
+                    <span class="step-badge" aria-hidden="true">1</span>
+                    <div><strong>Abra direto no navegador:</strong> acesse a página da ferramenta pelo computador ou celular, sem criar conta e sem instalar programas pesados.</div>
+                  </li>
+                  <li class="howto-step">
+                    <span class="step-badge" aria-hidden="true">2</span>
+                    <div><strong>Gere e valide a segurança de impressão:</strong> preencha o destino (URL, WhatsApp, Wi-Fi, vCard 3.0 ou Texto) e confira o verificador automático de contraste e margem obrigatória (zona de silêncio).</div>
+                  </li>
+                  <li class="howto-step">
+                    <span class="step-badge" aria-hidden="true">3</span>
+                    <div><strong>Baixe ou salve como aplicativo offline:</strong> exporte o arquivo final em <span class="inline-code">SVG</span>, <span class="inline-code">PNG</span> ou <span class="inline-code">PDF</span> pronto para gráfica — ou salve a página como app offline para usar mesmo sem internet.</div>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Platen: Technical Specification Sheet (Zero Embedded QR Generator) -->
+          <div class="featured-platen">
+            <div class="spec-sheet-paper" aria-label="Ficha técnica resumida do Projeto 1">
+              <div class="spec-sheet-header">
+                <span class="spec-sheet-label">Ficha Técnica · Unidade #1</span>
+                <span class="spec-route-chip">../qr-estatico-permanente/</span>
+              </div>
+              <div class="spec-list">
+                <div class="spec-row">
+                  <span class="spec-term">Formatos codificados diretamente</span>
+                  <span class="spec-val">URL · WhatsApp · Wi-Fi · vCard 3.0 · Texto Simples</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-term">Arquivos para gráfica e digital</span>
+                  <span class="spec-val">SVG vetorial · PNG nítido · PDF pronto para impressão</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-term">Conformidade e leitura óptica</span>
+                  <span class="spec-val">Padrão ISO/IEC 18004 com alerta de contraste e margem</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-term">Privacidade e escopo</span>
+                  <span class="spec-val">100% local no navegador · Exclusivo para dados não financeiros (Sem PIX)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Filtered Upcoming Matches Container (Appears when searching keywords or filtering "Em breve") -->
+      <div id="catalog-upcoming-matches" class="catalog-roadmap-matches" hidden>
+        <div class="catalog-matches-header">
+          <span id="catalog-upcoming-matches-label">Projetos correspondentes na Agenda Pública</span>
+          <a href="#agenda-publica">Ver agenda completa ↓</a>
+        </div>
+        <div id="catalog-upcoming-grid" class="roadmap-grid"></div>
+      </div>
+
+      <!-- Empty Filter State -->
+      <div id="catalog-empty-state" class="card empty-filter-state" hidden>
+        <span class="status-pill status-pill--warn"><span class="status-dot" aria-hidden="true"></span>0 resultados</span>
+        <p class="empty-filter-title">Nenhuma ferramenta encontrada para este filtro</p>
+        <p class="empty-filter-desc">
+          Tente buscar por outro termo em português simples ou limpe o filtro atual para visualizar todas as ferramentas disponíveis e planejadas.
+        </p>
+        <button type="button" id="catalog-reset-btn" class="btn">Limpar filtro</button>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Agenda Pública de Produção -->
+    <section id="agenda-publica" class="hub-section" aria-labelledby="heading-agenda">
+      <div class="section-header">
+        <div class="section-title-group">
+          <div class="section-eyebrow">2 · Agenda Pública de Produção</div>
+          <h2 id="heading-agenda" class="section-heading">Próximos Lançamentos e Fila de Votação</h2>
+          <p class="section-subtitle">
+            Transparência sobre o que está em produção imediata e o que aguarda priorização pelos votos da comunidade nos comentários do YouTube e no Telegram.
+          </p>
+        </div>
+
+        <!-- Recessed Wave Filter Controls -->
+        <div class="segmented-bar" role="group" aria-label="Filtrar ondas da Agenda Pública">
+          <button type="button" class="segmented-btn" data-wave-filter="all" aria-pressed="true">Todos (9 próximos)</button>
+          <button type="button" class="segmented-btn" data-wave-filter="launch" aria-pressed="false">Onda de Lançamento (#2–#4)</button>
+          <button type="button" class="segmented-btn" data-wave-filter="backlog" aria-pressed="false">Backlog Inicial (#5–#10)</button>
+        </div>
+      </div>
+
+      <div class="roadmap-meta-bar">
+        <span id="roadmap-count-label" class="roadmap-count-note">Exibindo 9 projetos mapeados (#2 a #10)</span>
+        <span class="roadmap-count-note">Clique em “Votar neste problema” em qualquer cartão para preparar seu voto</span>
+      </div>
+
+      <!-- Dynamic Roadmap Grid (#2 to #10) -->
+      <div id="roadmap-cards-grid" class="roadmap-grid" aria-live="polite"></div>
+
+      <!-- Audience Voting & Scope Boundary Callout -->
+      <div class="card boundary-callout" aria-label="Fronteira entre Fila Pública Gratuita e Serviço Sob Medida">
+        <div class="card-header-compact">
+          <h3 class="card-header-title">Como decidimos o que vira ferramenta aberta vs. projeto sob medida</h3>
+          <span class="status-pill">Critério Público e Objetivo</span>
+        </div>
+        <div class="boundary-grid">
+          <div class="boundary-col">
+            <div>
+              <span class="status-pill status-pill--ok"><span class="status-dot" aria-hidden="true"></span>Fila Pública Gratuita</span>
+              <h4 class="boundary-title">Dores coletivas que travam milhares de profissionais</h4>
+              <p class="boundary-desc">
+                Problemas recorrentes de alta demanda, escolhidos pelos votos nos comentários do YouTube e na comunidade do Telegram, entregues em código aberto e sem custo.
+              </p>
+              <ul class="boundary-points">
+                <li>Qualquer pessoa pode sugerir gargalos reais ou votar nos projetos <strong>#2 a #10</strong>.</li>
+                <li>Entregue sob licença MIT, sem bloqueio pago e sem captura de dados.</li>
+              </ul>
+            </div>
+            <div class="boundary-actions">
+              <button type="button" class="btn btn-sm" data-route-modal="youtube-voting">Como votar no YouTube</button>
+              <button type="button" class="btn btn-sm" data-route-modal="telegram-community">Votar no Telegram</button>
+            </div>
+          </div>
+
+          <div class="boundary-col">
+            <div>
+              <span class="status-pill status-pill--accent">Serviço Sob Medida</span>
+              <h4 class="boundary-title">Fluxos específicos ou privados da sua empresa</h4>
+              <p class="boundary-desc">
+                Dores específicas da sua operação, integrações próprias, regras internas ou fluxos privados fora da fila coletiva, resolvidos sob contrato fechado.
+              </p>
+              <ul class="boundary-points">
+                <li>Diagnóstico objetivo por perguntas claras antes de qualquer orçamento.</li>
+                <li>Escopo exato, critérios verificáveis de aceite e privacidade garantida.</li>
+              </ul>
+            </div>
+            <div class="boundary-actions">
+              <a href="#servicos-sob-medida" id="jump-to-diagnostic-btn" class="btn btn-primary btn-sm">Preencher triagem sob medida ↓</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Serviços Sob Medida (Triagem Consultiva — Camada 1) -->
+    <section id="servicos-sob-medida" class="hub-section" aria-labelledby="heading-servicos">
+      <div class="section-header">
+        <div class="section-title-group">
+          <div class="section-eyebrow">3 · Serviços Sob Medida (Triagem Consultiva — Camada 1)</div>
+          <h2 id="heading-servicos" class="section-heading">Diagnóstico Objetivo para Gargalos da Sua Operação</h2>
+          <p class="section-subtitle">
+            As ferramentas gratuitas acima provam nossa engenharia na prática. Se a sua empresa tem um gargalo próprio fora da fila coletiva, responda às quatro perguntas abaixo para estruturar o problema com clareza antes de qualquer proposta ou compromisso.
+          </p>
+        </div>
+      </div>
+
+      <div class="consultative-split">
+        <!-- Left Column: Interactive Consultative Diagnostic Builder -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-header-title">Estruturador de Diagnóstico Técnico-Operacional</h3>
+            <span class="status-pill">Sem compromisso comercial</span>
+          </div>
+
+          <div class="card-body">
+            <form id="diagnostic-form" class="form-stack" novalidate>
+              <!-- Question 1 -->
+              <div class="field-group">
+                <label for="diag-bottleneck" class="field-label">
+                  <span class="step-badge" aria-hidden="true">1</span>
+                  <span>Qual gargalo trava sua operação hoje?</span>
+                  <span class="req-tag">Obrigatório</span>
+                </label>
+                <p class="field-hint">Descreva a tarefa repetitiva, falha de arquivo ou processo manual como acontece na rotina.</p>
+                <textarea
+                  id="diag-bottleneck"
+                  class="form-textarea"
+                  placeholder="Ex.: Toda semana nossa equipe perde uma tarde inteira copiando dados de 120 relatórios em PDF de fornecedores para uma planilha interna de conferência e fechamento."
+                  aria-describedby="diag-bottleneck-err"
+                  required
+                ></textarea>
+                <p id="diag-bottleneck-err" class="field-error" role="alert" hidden>
+                  <span class="status-dot status-dot--err" aria-hidden="true"></span>
+                  <span>Descreva brevemente qual gargalo trava sua operação hoje.</span>
+                </p>
+              </div>
+
+              <!-- Question 2 -->
+              <div class="field-group">
+                <div class="field-label" id="diag-env-label">
+                  <span class="step-badge" aria-hidden="true">2</span>
+                  <span>Onde a solução precisa rodar?</span>
+                </div>
+                <div class="selectable-pills" role="group" aria-labelledby="diag-env-label">
+                  <button type="button" class="choice-pill" data-diag-env="Navegador (Offline)" aria-pressed="false">Navegador (Offline)</button>
+                  <button type="button" class="choice-pill" data-diag-env="Windows" aria-pressed="false">Windows</button>
+                  <button type="button" class="choice-pill" data-diag-env="Linux" aria-pressed="false">Linux</button>
+                  <button type="button" class="choice-pill" data-diag-env="Automação / Fluxo da Empresa" aria-pressed="false">Automação / Fluxo da Empresa</button>
+                  <button type="button" class="choice-pill" data-diag-env="Ainda não sei" aria-pressed="true">Ainda não sei</button>
+                </div>
+              </div>
+
+              <!-- Question 3 -->
+              <div class="field-group">
+                <label for="diag-impact" class="field-label">
+                  <span class="step-badge" aria-hidden="true">3</span>
+                  <span>Qual o impacto prático hoje?</span>
+                  <span class="opt-tag">Recomendado</span>
+                </label>
+                <input
+                  type="text"
+                  id="diag-impact"
+                  class="form-input"
+                  placeholder="Ex.: Cerca de 5 horas semanais de retrabalho manual e risco de erro em valores digitados."
+                />
+              </div>
+
+              <!-- Question 4 -->
+              <div class="field-group">
+                <label for="diag-proof" class="field-label">
+                  <span class="step-badge" aria-hidden="true">4</span>
+                  <span>Qual resultado verificável prova que o problema foi resolvido?</span>
+                  <span class="req-tag">Obrigatório</span>
+                </label>
+                <p class="field-hint">Defina o resultado concreto que você poderá testar na prática ao receber a entrega.</p>
+                <input
+                  type="text"
+                  id="diag-proof"
+                  class="form-input"
+                  placeholder="Ex.: Selecionar a pasta com os 120 PDFs e gerar a planilha consolidada sem divergência em até 1 minuto."
+                  aria-describedby="diag-proof-err"
+                  required
+                />
+                <p id="diag-proof-err" class="field-error" role="alert" hidden>
+                  <span class="status-dot status-dot--err" aria-hidden="true"></span>
+                  <span>Informe qual resultado prático comprova que o problema foi resolvido.</span>
+                </p>
+              </div>
+
+              <!-- Optional Contact / Context -->
+              <div class="field-group">
+                <div class="contact-optional-grid">
+                  <div>
+                    <label for="diag-contact-name" class="sub-label">Nome ou empresa (opcional)</label>
+                    <input
+                      type="text"
+                      id="diag-contact-name"
+                      class="form-input"
+                      placeholder="Ex.: Carlos · Distribuidora Sul"
+                    />
+                  </div>
+                  <div>
+                    <label for="diag-contact-hours" class="sub-label">Horário comercial preferencial (opcional)</label>
+                    <input
+                      type="text"
+                      id="diag-contact-hours"
+                      class="form-input"
+                      placeholder="Ex.: Terça a quinta, das 14h às 17h"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="diagnostic-actions-row">
+                <button type="submit" class="btn btn-primary">Gerar resumo para triagem</button>
+                <button type="button" id="diag-clear-btn" class="btn btn-subtle">Limpar respostas</button>
+              </div>
+            </form>
+
+            <!-- Compiled Monospace Diagnostic Output -->
+            <div id="diagnostic-output-container" class="diagnostic-output-box" hidden>
+              <div class="diagnostic-output-header">
+                <span class="diagnostic-output-title">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                  </svg>
+                  Resumo pronto para triagem inicial
+                </span>
+                <span class="status-pill status-pill--ok"><span class="status-dot" aria-hidden="true"></span>Validado localmente</span>
+              </div>
+              <pre id="diagnostic-output-pre" class="diagnostic-pre"></pre>
+              <div class="diagnostic-output-actions">
+                <button type="button" id="copy-diagnostic-btn" class="btn btn-primary btn-sm">Copiar diagnóstico</button>
+                <button type="button" id="send-telegram-diag-btn" class="btn btn-sm">Encaminhar pelo Telegram</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Contractual Protection Summary (Always Visible) -->
+        <aside class="card" aria-labelledby="contract-guarantees-title">
+          <div class="card-header">
+            <h3 id="contract-guarantees-title" class="card-header-title">Proteções de Contrato em Escopo Fechado</h3>
+            <span class="status-pill status-pill--ok"><span class="status-dot" aria-hidden="true"></span>Sempre aplicado</span>
+          </div>
+          <div class="card-body">
+            <p class="boundary-desc">
+              Nenhum trabalho pago começa no improviso, sem prazo ou por hora aberta. Caso o diagnóstico avance, a execução só inicia após assinatura de um contrato simples de escopo fechado garantindo quatro pontos:
+            </p>
+
+            <ul class="contract-checklist">
+              <li class="contract-item">
+                <span class="contract-check-icon" aria-hidden="true">✓</span>
+                <div class="contract-item-text">
+                  <strong>1. Escopo exato e fora de escopo</strong>
+                  Descrição clara em português do que será entregue e do que não faz parte do pacote, protegendo os dois lados contra cobranças ou exigências fora do combinado.
+                </div>
+              </li>
+              <li class="contract-item">
+                <span class="contract-check-icon" aria-hidden="true">✓</span>
+                <div class="contract-item-text">
+                  <strong>2. Critérios binários observáveis de entrega</strong>
+                  Condições objetivas e testáveis (funciona ou não funciona diante dos arquivos combinados) para aprovar a entrega sem interpretações vagas.
+                </div>
+              </li>
+              <li class="contract-item">
+                <span class="contract-check-icon" aria-hidden="true">✓</span>
+                <div class="contract-item-text">
+                  <strong>3. Limite claro de revisões</strong>
+                  Número definido de rodadas de ajuste fino dentro do escopo contratado, mantendo previsibilidade de custo e calendário.
+                </div>
+              </li>
+              <li class="contract-item">
+                <span class="contract-check-icon" aria-hidden="true">✓</span>
+                <div class="contract-item-text">
+                  <strong>4. Privacidade, consentimento e entrega pronta para rodar</strong>
+                  Uso restrito apenas a amostras autorizadas, com <em>entrega preferencial empacotada e pronta para rodar</em> — evitando acesso remoto ou intervenção na máquina do cliente quando desnecessário.
+                </div>
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Sustentabilidade Transparente -->
+    <section id="apoiar" class="hub-section" aria-labelledby="heading-apoiar">
+      <div class="section-header">
+        <div class="section-title-group">
+          <div class="section-eyebrow">4 · Sustentabilidade Transparente</div>
+          <h2 id="heading-apoiar" class="section-heading">Apoio Voluntário 100% Opt-In, Patrocínios e Comunidade</h2>
+          <p class="section-subtitle">
+            Toda ferramenta pública deste Hub permanece 100% gratuita, completa e de código aberto independentemente de doações. Quem economiza tempo ou dinheiro com as soluções pode apoiar voluntariamente a produção dos próximos itens da fila aberta.
+          </p>
+        </div>
+      </div>
+
+      <div class="sustainability-split">
+        <!-- Left Column: Voluntary Support & Anchoring Module -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-header-title">Apoio Voluntário Transparente</h3>
+            <span class="status-pill status-pill--ok"><span class="status-dot" aria-hidden="true"></span>Zero paywall</span>
+          </div>
+
+          <div class="card-body">
+            <!-- Transparent Anchoring Metrics Bar + Explicit Prototype Review Toggle -->
+            <div class="anchoring-panel" aria-label="Métricas públicas de transparência de apoio">
+              <div class="anchoring-top-bar">
+                <span class="anchoring-label">Transparência de Apoios Registrados</span>
+                <div class="segmented-bar" role="group" aria-label="Alternar estado de revisão do protótipo para métricas">
+                  <button
+                    type="button"
+                    class="segmented-btn"
+                    data-anchoring-mode="initial"
+                    aria-pressed="true"
+                  >
+                    Visualizar: Estado inicial (R$ 0)
+                  </button>
+                  <button
+                    type="button"
+                    class="segmented-btn"
+                    data-anchoring-mode="populated"
+                    aria-pressed="false"
+                  >
+                    Visualizar: Exemplo com métricas populadas
+                  </button>
+                </div>
+              </div>
+
+              <div class="metrics-grid">
+                <div class="metric-box">
+                  <div class="metric-name">Valor médio das doações</div>
+                  <div id="metric-avg" class="metric-value">R$ 0,00</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-name">Maior doação registrada</div>
+                  <div id="metric-max" class="metric-value">R$ 0,00</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-name">Total de apoiadores</div>
+                  <div id="metric-count" class="metric-value">0</div>
+                </div>
+              </div>
+
+              <div class="anchoring-status-note">
+                <span id="anchoring-state-badge" class="status-pill">Ainda sem registros — seja o primeiro apoiador</span>
+              </div>
+            </div>
+
+            <!-- Interactive Contribution & Privacy Configurator -->
+            <div class="form-stack">
+              <div class="field-group">
+                <div class="field-label" id="support-amount-label">
+                  <span>Escolha um valor de contribuição voluntária (BRL)</span>
+                </div>
+                <div class="selectable-pills" role="group" aria-labelledby="support-amount-label">
+                  <button type="button" class="choice-pill" data-support-amount="20" aria-pressed="false">R$ 20</button>
+                  <button type="button" class="choice-pill" data-support-amount="50" aria-pressed="true">R$ 50</button>
+                  <button type="button" class="choice-pill" data-support-amount="100" aria-pressed="false">R$ 100</button>
+                  <button type="button" class="choice-pill" data-support-amount="custom" aria-pressed="false">Outro valor</button>
+                </div>
+
+                <div id="custom-amount-container" class="custom-amount-wrap" hidden>
+                  <label for="custom-brl-input" class="sub-label">Informe o valor em reais (maior que zero)</label>
+                  <div class="currency-input-group">
+                    <span class="currency-prefix">R$</span>
+                    <input
+                      type="text"
+                      inputmode="decimal"
+                      id="custom-brl-input"
+                      class="currency-input"
+                      placeholder="Ex.: 35,00"
+                      aria-describedby="support-amount-err"
+                    />
+                  </div>
+                </div>
+
+                <p id="support-amount-err" class="field-error" role="alert" hidden>
+                  <span class="status-dot status-dot--err" aria-hidden="true"></span>
+                  <span>Informe um valor numérico em reais maior que R$ 0,00.</span>
+                </p>
+              </div>
+
+              <!-- Anonymous-by-default Opt-in Recognition -->
+              <div class="recognition-box">
+                <div class="pill-row">
+                  <span id="recognition-status-badge" class="status-pill">Reconhecimento: Anônimo por padrão</span>
+                </div>
+
+                <label class="checkbox-label" for="optin-public-name">
+                  <input type="checkbox" id="optin-public-name" class="checkbox-input" />
+                  <span>Autorizo exibir meu nome publicamente na lista de apoiadores</span>
+                </label>
+
+                <p class="field-hint">
+                  Desmarcado por padrão para proteger sua privacidade. Sem autorização expressa, nenhum nome ou identificador pessoal é publicado.
+                </p>
+
+                <div id="public-name-fields" class="public-name-reveal" hidden>
+                  <label for="supporter-public-name" class="sub-label">Nome para exibição pública (opcional)</label>
+                  <input
+                    type="text"
+                    id="supporter-public-name"
+                    class="form-input"
+                    placeholder="Ex.: Fernanda Lima ou Estúdio Criativo Norte"
+                    maxlength="60"
+                  />
+                  <div id="supporter-credit-preview" class="credit-preview-line" aria-live="polite">
+                    Prévia na lista pública: <strong>Apoiador(a) anônimo(a)</strong> (digite um nome acima se desejar exibi-lo)
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <button type="button" id="prepare-support-btn" class="btn btn-primary">Preparar apoio voluntário</button>
+              </div>
+
+              <div id="support-confirmation-box" class="support-summary-box" role="status" aria-live="polite" hidden></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Aligned Sponsorships & Telegram Community -->
+        <div class="companion-stack">
+          <div class="card">
+            <div class="card-header-compact">
+              <h3 class="card-header-title">Patrocínios e Divulgação Alinhada</h3>
+              <span class="status-pill">Independência Editorial</span>
+            </div>
+            <div class="card-body">
+              <p class="boundary-desc">
+                Empresas com ferramentas honestas, infraestrutura útil ou serviços alinhados a profissionais brasileiros podem patrocinar vídeos do canal e ciclos de desenvolvimento aberto.
+              </p>
+              <ul class="companion-list">
+                <li><strong>Código e opinião inegociáveis:</strong> patrocinadores nunca alteram recomendações técnicas nem inserem rastreadores nas ferramentas abertas.</li>
+                <li><strong>Identificação transparente:</strong> toda menção comercial segue sinalização clara e direta para o público.</li>
+              </ul>
+              <button type="button" class="btn btn-sm" data-route-modal="sponsorship-inquiry">Consultar diretrizes de patrocínio</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header-compact">
+              <h3 class="card-header-title">Comunidade Aberta no Telegram</h3>
+              <span class="status-pill status-pill--accent">Canal Oficial</span>
+            </div>
+            <div class="card-body">
+              <p class="boundary-desc">
+                Ponto central de acompanhamento sem algoritmos e sem excesso de mensagens:
+              </p>
+              <ul class="companion-list">
+                <li>Avisos imediatos quando cada nova ferramenta aberta entra no ar.</li>
+                <li>Enquetes objetivas para desempatar prioridades da Agenda Pública (como o Projeto <strong>#10</strong>).</li>
+                <li>Canal direto para encaminhar o resumo gerado na Triagem Sob Medida.</li>
+              </ul>
+              <button type="button" class="btn btn-sm" data-route-modal="telegram-community">Acessar informações da comunidade</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Footer -->
+  <footer class="site-footer">
+    <div class="shell-container footer-inner">
+      <div>
+        <strong>A Máquina Mente</strong> · Ferramentas públicas sob Licença MIT. Feito no Brasil.
+      </div>
+      <div class="footer-privacy-pill">
+        <span class="status-dot status-dot--ok" aria-hidden="true"></span>
+        <span>Zero rastreadores invasivos · Zero login · Código aberto</span>
+      </div>
+      <nav class="footer-links" aria-label="Atalhos do rodapé">
+        <a href="#ferramentas">Ferramentas</a>
+        <a href="#agenda-publica">Agenda Pública</a>
+        <a href="#servicos-sob-medida">Serviços Sob Medida</a>
+        <a href="#apoiar">Apoiar</a>
+        <a href="#topo">Topo ↑</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Accessible Route & Action Feedback Modal (Prevents Any Dead Link or Fake External Redirect) -->
+  <div id="route-feedback-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="card-header">
+        <h3 id="modal-title" class="card-header-title">Detalhes da Rota</h3>
+        <span id="modal-badge" class="status-pill status-pill--accent">Destino</span>
+      </div>
+      <div class="modal-body">
+        <p id="modal-description" class="modal-copy-reset"></p>
+        <div id="modal-route-display" class="modal-route-box"></div>
+        <p id="modal-note" class="field-hint modal-copy-reset"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="modal-copy-btn" class="btn btn-subtle btn-sm">Copiar referência</button>
+        <button type="button" id="modal-close-btn" class="btn btn-primary btn-sm">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
