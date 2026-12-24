@@ -1,0 +1,21 @@
+{
+  "name": "a-maquina-mente-hub",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Hub oficial de soluções abertas, agenda pública, triagem sob medida e apoio voluntário — PWA estático offline em português brasileiro",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4174",
+    "test:unit": "node --test tests/unit/core.test.js",
+    "test:e2e": "node tests/e2e/verify_pwa.mjs",
+    "test": "npm run build && npm run test:unit && npm run test:e2e"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "playwright-core": "1.59.0",
+    "vite": "8.4.6"
+  }
+}

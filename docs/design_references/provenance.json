@@ -1,0 +1,10 @@
+{
+  "source_filename": "A_Maquina_Mente_Hub_de_Solucoes_Abertas.html",
+  "raw_source_bytes": 127105,
+  "raw_source_sha256": "923441eb7fb6f81581b416a99def49ccedccceaf662b63162c2c00261ee18a9f",
+  "clean_reference_file": "a_maquina_mente_hub_1_1.html",
+  "clean_reference_bytes": 125712,
+  "clean_reference_sha256": "c64465f8954d675cd0dbc47993219ef0c67fe609e0a42201f71a03e062b10acd",
+  "excluded_trailing_bytes": 1393,
+  "exclusion_reason": "Trailing non-HTML Markdown commentary and stray GPL-3.0 text after closing </html> tag (lines 3424-3432), excluded with explicit operator authorization."
+}

@@ -1,0 +1,3423 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Máquina Mente — Hub de Soluções Abertas</title>
+  <meta name="description" content="Ferramentas gratuitas, permanentes e de código aberto para profissionais, autônomos e pequenos negócios no Brasil. Agenda pública de produção e diagnóstico sob medida." />
+  <script>
+    (function () {
+      try {
+        var saved = null;
+        try {
+          saved = window.localStorage.getItem('amm_theme_pref');
+        } catch (storageErr) {
+          saved = null;
+        }
+        var pref = (saved === 'light' || saved === 'dark' || saved === 'system') ? saved : 'system';
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var resolved = pref === 'system' ? (prefersDark ? 'dark' : 'light') : pref;
+        document.documentElement.setAttribute('data-theme', resolved);
+        document.documentElement.setAttribute('data-theme-pref', pref);
+      } catch (err) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <style>
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+
+      /* Light Palette — Inherited Unit 1 Visual DNA */
+      --bg-app: #F4F3EE;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EDEBE4;
+      --bg-input: #FFFFFF;
+      --bg-platen: #E6E3DA;
+      --platen-dot: rgba(24, 24, 22, 0.09);
+
+      --border-subtle: #DFDDD4;
+      --border-strong: #C5C2B7;
+      --border-focus: #1E4976;
+
+      --text-primary: #171715;
+      --text-secondary: #4E4D48;
+      --text-muted: #73716A;
+      --text-on-accent: #FFFFFF;
+
+      --accent: #1E4976;
+      --accent-hover: #16375B;
+      --accent-soft: #E8EFF6;
+      --accent-border: #B7CCE2;
+
+      --ok-bg: #ECF7F0;
+      --ok-border: #A9DBBE;
+      --ok-text: #115E36;
+      --ok-dot: #17824A;
+
+      --warn-bg: #FEF6E7;
+      --warn-border: #F2CC85;
+      --warn-text: #8A4B08;
+      --warn-dot: #D97706;
+
+      --err-bg: #FDF0F0;
+      --err-border: #F1B3B3;
+      --err-text: #991B1B;
+      --err-dot: #DC2626;
+
+      --shadow-card: 0 1px 3px rgba(18, 18, 16, 0.05), 0 1px 2px rgba(18, 18, 16, 0.03);
+      --shadow-paper: 0 10px 28px rgba(15, 15, 12, 0.13), 0 2px 6px rgba(15, 15, 12, 0.07);
+      --backdrop-overlay: rgba(18, 18, 16, 0.46);
+    }
+
+    html[data-theme="dark"] {
+      --bg-app: #111315;
+      --bg-surface: #181B1F;
+      --bg-subtle: #21252B;
+      --bg-input: #14171A;
+      --bg-platen: #131619;
+      --platen-dot: rgba(255, 255, 255, 0.07);
+
+      --border-subtle: #2A2F37;
+      --border-strong: #3D4450;
+      --border-focus: #68A4DC;
+
+      --text-primary: #F2F4F7;
+      --text-secondary: #B0B6C0;
+      --text-muted: #7F8794;
+      --text-on-accent: #FFFFFF;
+
+      --accent: #2D6AA6;
+      --accent-hover: #387BC0;
+      --accent-soft: #1B2A3A;
+      --accent-border: #2F4F6F;
+
+      --ok-bg: #12291E;
+      --ok-border: #1F5137;
+      --ok-text: #7EE2A8;
+      --ok-dot: #22C55E;
+
+      --warn-bg: #2B200E;
+      --warn-border: #5E4315;
+      --warn-text: #FCD38D;
+      --warn-dot: #F59E0B;
+
+      --err-bg: #2C1517;
+      --err-border: #64262A;
+      --err-text: #FCA5A5;
+      --err-dot: #EF4444;
+
+      --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.28);
+      --shadow-paper: 0 14px 34px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.35);
+      --backdrop-overlay: rgba(5, 7, 10, 0.68);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 15px;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.5;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      overflow-x: clip;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--border-focus);
+      outline-offset: 2px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* Fail-Closed Runtime Alert */
+    .runtime-error-banner {
+      background: var(--err-bg);
+      border-bottom: 1px solid var(--err-border);
+      color: var(--err-text);
+      padding: 12px 20px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .runtime-error-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Layout Shell */
+    .shell-container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Persistent Top Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    .header-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-block:hover {
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      color: var(--text-primary);
+    }
+
+    .brand-descriptor {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.25;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .nav-link:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .nav-link[aria-current="true"] {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Recessed Segmented Pill Bar (Shared Component Grammar) */
+    .segmented-bar {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .segmented-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: calc(var(--radius-md) - 3px);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .segmented-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .segmented-btn[aria-pressed="true"],
+    .segmented-btn.is-active {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-subtle);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Main Content & Section Rhythm */
+    main {
+      padding-bottom: 56px;
+    }
+
+    .hub-section {
+      padding-top: 38px;
+      scroll-margin-top: 76px;
+    }
+
+    .hub-section + .hub-section {
+      margin-top: 40px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* Intro Banner / Orientation Strip */
+    .hub-intro {
+      padding: 28px 0 6px;
+    }
+
+    .hub-intro-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .intro-headline {
+      margin: 8px 0 10px;
+      font-size: 1.62rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.24;
+      color: var(--text-primary);
+    }
+
+    .intro-lead {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      max-width: 66ch;
+    }
+
+    .intro-pillars-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 15px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .intro-pillar-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .intro-pillar-row strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Section Header */
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .section-title-group {
+      max-width: 720px;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+
+    .section-heading {
+      margin: 0;
+      font-size: 1.24rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .section-subtitle {
+      margin: 5px 0 0;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    /* Cards & Header Separators */
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-header {
+      padding: 15px 20px 13px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-header-compact {
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-header-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    /* Circular Numbered Step Badges (22px) */
+    .step-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 0.74rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Status Pills & Tags */
+    .pill-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      line-height: 1.35;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background-color: var(--text-muted);
+    }
+
+    .status-pill--ok {
+      background-color: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+    .status-pill--ok .status-dot {
+      background-color: var(--ok-dot);
+    }
+
+    .status-pill--warn {
+      background-color: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+    .status-pill--warn .status-dot {
+      background-color: var(--warn-dot);
+    }
+
+    .status-pill--err {
+      background-color: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+    .status-pill--err .status-dot {
+      background-color: var(--err-dot);
+    }
+
+    .status-pill--accent {
+      background-color: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .project-id-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      line-height: 1.2;
+      padding: 9px 15px;
+      min-height: 38px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .btn:hover {
+      background-color: var(--bg-subtle);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--text-on-accent);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: var(--text-on-accent);
+    }
+
+    .btn-subtle {
+      background-color: var(--bg-subtle);
+      border-color: var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .btn-subtle:hover {
+      background-color: var(--bg-surface);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .btn-sm {
+      font-size: 0.8rem;
+      padding: 6px 11px;
+      min-height: 32px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Catalog Toolbar (Search + Status Filter) */
+    .catalog-toolbar {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-card);
+    }
+
+    .search-field-wrap {
+      position: relative;
+      flex: 1 1 300px;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      color: var(--text-muted);
+      pointer-events: none;
+      display: inline-flex;
+    }
+
+    .search-input {
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 8px 36px 8px 36px;
+      min-height: 38px;
+      transition: border-color 0.14s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 8px;
+      appearance: none;
+      border: none;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+
+    .search-clear-btn:hover {
+      color: var(--text-primary);
+      background: var(--border-subtle);
+    }
+
+    /* Featured Launch Card (#1) */
+    .featured-launch-card {
+      overflow: hidden;
+    }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+    }
+
+    .featured-main {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .featured-title-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .featured-title {
+      margin: 0;
+      font-size: 1.28rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.28;
+      color: var(--text-primary);
+    }
+
+    .featured-summary {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.56;
+    }
+
+    .featured-summary code,
+    .inline-code {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .featured-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 2px;
+    }
+
+    /* Accordion ("Como usar sem instalar") */
+    .howto-accordion {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-subtle);
+      overflow: hidden;
+      margin-top: 2px;
+    }
+
+    .howto-trigger {
+      width: 100%;
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 11px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .howto-trigger:hover {
+      background-color: rgba(0, 0, 0, 0.025);
+    }
+
+    html[data-theme="dark"] .howto-trigger:hover {
+      background-color: rgba(255, 255, 255, 0.03);
+    }
+
+    .howto-trigger-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .howto-chevron {
+      transition: transform 0.18s ease;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .howto-trigger[aria-expanded="true"] .howto-chevron {
+      transform: rotate(180deg);
+    }
+
+    .howto-panel {
+      border-top: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+      padding: 14px 16px;
+    }
+
+    .howto-steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .howto-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+    }
+
+    .howto-step strong {
+      color: var(--text-primary);
+    }
+
+    /* Architectural Platen Spec Panel (Right side of Featured Card — No QR Canvas!) */
+    .featured-platen {
+      background-color: var(--bg-platen);
+      background-image: radial-gradient(var(--platen-dot) 1px, transparent 1px);
+      background-size: 16px 16px;
+      border-left: 1px solid var(--border-subtle);
+      padding: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .spec-sheet-paper {
+      width: 100%;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-paper);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .spec-sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .spec-sheet-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .spec-route-chip {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    .spec-list {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .spec-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .spec-term {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .spec-val {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Catalog Cross-Roadmap Filtered Results & Empty State */
+    .catalog-roadmap-matches {
+      margin-top: 18px;
+    }
+
+    .catalog-matches-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .empty-filter-state {
+      padding: 34px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .empty-filter-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .empty-filter-desc {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      max-width: 46ch;
+    }
+
+    /* Section 2 — Agenda Pública Grid */
+    .roadmap-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .roadmap-count-note {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 17px 18px;
+      transition: border-color 0.15s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .project-card-top {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .project-card-badges {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .project-card-title {
+      margin: 0;
+      font-size: 0.93rem;
+      font-weight: 700;
+      line-height: 1.36;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .project-card-desc {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .project-card-footer {
+      margin-top: 15px;
+      padding-top: 11px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .platform-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Audience Voting & Scope Boundary Callout */
+    .boundary-callout {
+      margin-top: 22px;
+      overflow: hidden;
+    }
+
+    .boundary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .boundary-col {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .boundary-col + .boundary-col {
+      border-left: 1px solid var(--border-subtle);
+      background-color: var(--bg-subtle);
+    }
+
+    .boundary-title {
+      margin: 6px 0 6px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .boundary-desc {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .boundary-points {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .boundary-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    /* Section 3 — Serviços Sob Medida */
+    .consultative-split {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .req-tag {
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: auto;
+    }
+
+    .opt-tag {
+      font-size: 0.73rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-left: auto;
+    }
+
+    .field-hint {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      line-height: 1.45;
+      color: var(--text-primary);
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .form-textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    .form-input[aria-invalid="true"],
+    .form-textarea[aria-invalid="true"] {
+      border-color: var(--err-dot);
+      background-color: var(--err-bg);
+    }
+
+    .field-error {
+      margin: 0;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--err-text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Selectable Environment & Amount Pills */
+    .selectable-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .choice-pill {
+      appearance: none;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 13px;
+      min-height: 36px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-input);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+    }
+
+    .choice-pill:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .choice-pill[aria-pressed="true"] {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    .contact-optional-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .sub-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .diagnostic-actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    /* Diagnostic Monospace Output Box */
+    .diagnostic-output-box {
+      margin-top: 18px;
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .diagnostic-output-header {
+      padding: 11px 15px;
+      background-color: var(--accent-soft);
+      border-bottom: 1px solid var(--accent-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .diagnostic-output-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .diagnostic-pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--text-primary);
+      background-color: var(--bg-surface);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .diagnostic-output-actions {
+      padding: 11px 15px;
+      border-top: 1px solid var(--border-subtle);
+      background-color: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    /* Contract Guarantee Card */
+    .contract-checklist {
+      list-style: none;
+      margin: 14px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .contract-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .contract-check-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .contract-item-text {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.46;
+    }
+
+    .contract-item-text strong {
+      color: var(--text-primary);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Section 4 — Sustentabilidade Transparente */
+    .sustainability-split {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .anchoring-panel {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .anchoring-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .anchoring-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .metric-box {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+    }
+
+    .metric-name {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .metric-value {
+      font-family: var(--font-mono);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .anchoring-status-note {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .custom-amount-wrap {
+      margin-top: 10px;
+      max-width: 260px;
+    }
+
+    .currency-input-group {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-input);
+      overflow: hidden;
+    }
+
+    .currency-input-group:focus-within {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    .currency-prefix {
+      padding: 8px 11px;
+      background-color: var(--bg-subtle);
+      border-right: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .currency-input {
+      border: none;
+      background: transparent;
+      width: 100%;
+      padding: 8px 11px;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .currency-input:focus {
+      outline: none;
+    }
+
+    /* Opt-In Recognition Block */
+    .recognition-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .checkbox-input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .public-name-reveal {
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .credit-preview-line {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px 11px;
+    }
+
+    .support-summary-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background-color: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok-text);
+      font-size: 0.87rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .companion-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .companion-list {
+      margin: 10px 0 14px;
+      padding-left: 18px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+      padding: 24px 0;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-privacy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    /* Inline Navigation / Feedback Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background-color: var(--backdrop-overlay);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 540px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-paper);
+      overflow: hidden;
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .modal-route-box {
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      word-break: break-all;
+    }
+
+    .modal-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border-subtle);
+      background-color: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1023px) {
+      .hub-intro-grid,
+      .featured-grid,
+      .consultative-split,
+      .sustainability-split {
+        grid-template-columns: 1fr;
+      }
+
+      .featured-platen {
+        border-left: none;
+        border-top: 1px solid var(--border-subtle);
+      }
+
+      .roadmap-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .boundary-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .boundary-col + .boundary-col {
+        border-left: none;
+        border-top: 1px solid var(--border-subtle);
+      }
+    }
+
+    @media (max-width: 767px) {
+      .shell-container {
+        padding: 0 16px;
+      }
+
+      .header-inner {
+        padding: 10px 16px;
+        gap: 10px;
+      }
+
+      .main-nav {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 2px;
+        border-top: 1px solid var(--border-subtle);
+        padding-top: 8px;
+      }
+
+      .nav-link {
+        min-height: 44px;
+        white-space: nowrap;
+        padding: 8px 12px;
+      }
+
+      .segmented-bar {
+        max-width: 100%;
+        overflow-x: auto;
+      }
+
+      .segmented-btn,
+      .btn,
+      .choice-pill,
+      .search-input,
+      .form-input,
+      .howto-trigger {
+        min-height: 44px;
+      }
+
+      .search-clear-btn {
+        width: 34px;
+        height: 34px;
+      }
+
+      .hub-section {
+        scroll-margin-top: 128px;
+      }
+
+      .intro-headline {
+        font-size: 1.36rem;
+      }
+
+      .featured-main,
+      .card-body {
+        padding: 16px;
+      }
+
+      .featured-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .featured-actions .btn {
+        width: 100%;
+      }
+
+      .roadmap-grid,
+      .contact-optional-grid,
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Fail-Closed Runtime Error Surface -->
+  <div id="runtime-error-banner" class="runtime-error-banner" role="alert" hidden>
+    <div class="runtime-error-inner">
+      <span>Erro de execução detectado na página:</span>
+      <span id="runtime-error-message"></span>
+    </div>
+  </div>
+
+  <!-- Persistent Top Navigation & 3-Way Theme Control -->
+  <header class="site-header" id="topo">
+    <div class="header-inner">
+      <a href="#topo" class="brand-block" aria-label="A Máquina Mente — Ir para o início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <path d="M14 17h7M17.5 14v7"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">A Máquina Mente</span>
+          <span class="brand-descriptor">Soluções abertas para problemas reais</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#ferramentas" class="nav-link" data-nav-link="ferramentas" aria-current="true">Ferramentas</a>
+        <a href="#agenda-publica" class="nav-link" data-nav-link="agenda-publica">Agenda Pública</a>
+        <a href="#servicos-sob-medida" class="nav-link" data-nav-link="servicos-sob-medida">Serviços Sob Medida</a>
+        <a href="#apoiar" class="nav-link" data-nav-link="apoiar">Apoiar</a>
+      </nav>
+
+      <div class="segmented-bar" role="group" aria-label="Tema de aparência">
+        <button type="button" class="segmented-btn" data-theme-option="light" aria-pressed="false">Claro</button>
+        <button type="button" class="segmented-btn" data-theme-option="dark" aria-pressed="false">Escuro</button>
+        <button type="button" class="segmented-btn" data-theme-option="system" aria-pressed="true">Sistema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell-container">
+    <!-- Concise Purpose Header -->
+    <section class="hub-intro" aria-label="Apresentação do Hub">
+      <div class="hub-intro-grid">
+        <div>
+          <span class="status-pill status-pill--accent">Hub Público de Código Aberto · Brasil</span>
+          <h1 class="intro-headline">Software útil, gratuito e permanente para destravar o trabalho real.</h1>
+          <p class="intro-lead">
+            Construído para profissionais, autônomos e pequenos negócios no Brasil: use ferramentas abertas direto no navegador sem cadastro, acompanhe e vote nos próximos lançamentos, ou faça uma triagem objetiva para demandas próprias da sua operação.
+          </p>
+        </div>
+        <div class="intro-pillars-card" aria-label="Compromissos do ecossistema">
+          <div class="intro-pillar-row">
+            <span class="step-badge" aria-hidden="true">1</span>
+            <div><strong>Uso imediato e sem travas:</strong> zero conta, zero mensalidade e processamento local sempre que possível.</div>
+          </div>
+          <div class="intro-pillar-row">
+            <span class="step-badge" aria-hidden="true">2</span>
+            <div><strong>Fila coletiva guiada por votos:</strong> prioridades abertas decididas nos comentários do YouTube e no Telegram.</div>
+          </div>
+          <div class="intro-pillar-row">
+            <span class="step-badge" aria-hidden="true">3</span>
+            <div><strong>Escopo fechado para empresas:</strong> gargalos privados resolvidos sob contrato claro, sem promessas vagas.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: Catálogo de Soluções Abertas -->
+    <section id="ferramentas" class="hub-section" aria-labelledby="heading-ferramentas">
+      <div class="section-header">
+        <div class="section-title-group">
+          <div class="section-eyebrow">1 · Catálogo de Soluções Abertas</div>
+          <h2 id="heading-ferramentas" class="section-heading">Ferramentas Prontas para Uso</h2>
+          <p class="section-subtitle">
+            Soluções permanentes sob licença MIT, sem anúncios, sem rastreadores e sem links intermediários que expiram depois.
+          </p>
+        </div>
+      </div>
+
+      <!-- Catalog Search & Status Filter -->
+      <div class="catalog-toolbar" role="search" aria-label="Filtrar catálogo e agenda de ferramentas">
+        <div class="search-field-wrap">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input
+            type="search"
+            id="catalog-search-input"
+            class="search-input"
+            placeholder="Buscar por problema, formato ou ferramenta (ex.: QR Code, Excel, XML, PDF, etiquetas)..."
+            aria-label="Buscar ferramentas por palavra-chave"
+            autocomplete="off"
+          />
+          <button type="button" id="catalog-search-clear" class="search-clear-btn" aria-label="Limpar texto da busca" hidden>×</button>
+        </div>
+
+        <div class="segmented-bar" role="group" aria-label="Filtrar por disponibilidade">
+          <button type="button" class="segmented-btn" data-catalog-status="all" aria-pressed="true">Todas</button>
+          <button type="button" class="segmented-btn" data-catalog-status="available" aria-pressed="false">Disponíveis agora</button>
+          <button type="button" class="segmented-btn" data-catalog-status="upcoming" aria-pressed="false">Em breve</button>
+        </div>
+      </div>
+
+      <!-- Featured Launch Card (#1 — Disponível agora) -->
+      <article id="featured-tool-card" class="card featured-launch-card" aria-labelledby="featured-tool-title">
+        <div class="featured-grid">
+          <div class="featured-main">
+            <div class="pill-row">
+              <span class="status-pill status-pill--ok"><span class="status-dot" aria-hidden="true"></span>Disponível agora</span>
+              <span class="status-pill">100% Offline no Navegador</span>
+              <span class="status-pill">Código Aberto (MIT)</span>
+              <span class="status-pill">Zero Redirecionamento</span>
+            </div>
+
+            <div class="featured-title-row">
+              <span class="project-id-tag">#1</span>
+              <h3 id="featured-tool-title" class="featured-title">Gerador Permanente de QR Code Estático (Sem PIX)</h3>
+            </div>
+
+            <p class="featured-summary">
+              Gera códigos QR estáticos que gravam o destino final diretamente na imagem segundo a norma <code>ISO/IEC 18004</code> (<strong>URL</strong>, <strong>WhatsApp</strong>, <strong>Wi-Fi</strong>, <strong>vCard 3.0</strong> e <strong>Texto Simples</strong>). Inclui verificação automática de segurança para impressão (contraste e zona de silêncio) e exportação vetorial em <code>SVG</code>, <code>PNG</code> e <code>PDF</code> — sem propagandas, sem servidores intermediários e sem risco de o código parar de funcionar depois de impresso em embalagens, cardápios ou cartões.
+            </p>
+
+            <div class="featured-actions">
+              <button
+                type="button"
+                class="btn btn-primary"
+                data-route-modal="open-tool-1"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+                Abrir ferramenta
+              </button>
+
+              <button
+                type="button"
+                class="btn"
+                data-route-modal="github-tool-1"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+                Ver código no GitHub
+              </button>
+
+              <button
+                type="button"
+                class="btn"
+                data-route-modal="video-tool-1"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                Assistir ao vídeo do projeto
+              </button>
+            </div>
+
+            <!-- Expandable "Como usar sem instalar" Accordion -->
+            <div class="howto-accordion">
+              <button
+                type="button"
+                id="howto-toggle-btn"
+                class="howto-trigger"
+                aria-expanded="false"
+                aria-controls="howto-panel-1"
+              >
+                <span class="howto-trigger-left">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                  </svg>
+                  Como usar sem instalar (3 passos rápidos)
+                </span>
+                <svg class="howto-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div id="howto-panel-1" class="howto-panel" hidden>
+                <ol class="howto-steps">
+                  <li class="howto-step">
+                    <span class="step-badge" aria-hidden="true">1</span>
+                    <div><strong>Abra direto no navegador:</strong> acesse a página da ferramenta pelo computador ou celular, sem criar conta e sem instalar programas pesados.</div>
+                  </li>
+                  <li class="howto-step">
+                    <span class="step-badge" aria-hidden="true">2</span>
+                    <div><strong>Gere e valide a segurança de impressão:</strong> preencha o destino (URL, WhatsApp, Wi-Fi, vCard 3.0 ou Texto) e confira o verificador automático de contraste e margem obrigatória (zona de silêncio).</div>
+                  </li>
+                  <li class="howto-step">
+                    <span class="step-badge" aria-hidden="true">3</span>
+                    <div><strong>Baixe ou salve como aplicativo offline:</strong> exporte o arquivo final em <span class="inline-code">SVG</span>, <span class="inline-code">PNG</span> ou <span class="inline-code">PDF</span> pronto para gráfica — ou salve a página como app offline para usar mesmo sem internet.</div>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Platen: Technical Specification Sheet (Zero Embedded QR Generator) -->
+          <div class="featured-platen">
+            <div class="spec-sheet-paper" aria-label="Ficha técnica resumida do Projeto 1">
+              <div class="spec-sheet-header">
+                <span class="spec-sheet-label">Ficha Técnica · Unidade #1</span>
+                <span class="spec-route-chip">./qr-estatico-permanente/</span>
+              </div>
+              <div class="spec-list">
+                <div class="spec-row">
+                  <span class="spec-term">Formatos codificados diretamente</span>
+                  <span class="spec-val">URL · WhatsApp · Wi-Fi · vCard 3.0 · Texto Simples</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-term">Arquivos para gráfica e digital</span>
+                  <span class="spec-val">SVG vetorial · PNG nítido · PDF pronto para impressão</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-term">Conformidade e leitura óptica</span>
+                  <span class="spec-val">Padrão ISO/IEC 18004 com alerta de contraste e margem</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-term">Privacidade e escopo</span>
+                  <span class="spec-val">100% local no navegador · Exclusivo para dados não financeiros (Sem PIX)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Filtered Upcoming Matches Container (Appears when searching keywords or filtering "Em breve") -->
+      <div id="catalog-upcoming-matches" class="catalog-roadmap-matches" hidden>
+        <div class="catalog-matches-header">
+          <span id="catalog-upcoming-matches-label">Projetos correspondentes na Agenda Pública</span>
+          <a href="#agenda-publica">Ver agenda completa ↓</a>
+        </div>
+        <div id="catalog-upcoming-grid" class="roadmap-grid"></div>
+      </div>
+
+      <!-- Empty Filter State -->
+      <div id="catalog-empty-state" class="card empty-filter-state" hidden>
+        <span class="status-pill status-pill--warn"><span class="status-dot" aria-hidden="true"></span>0 resultados</span>
+        <p class="empty-filter-title">Nenhuma ferramenta encontrada para este filtro</p>
+        <p class="empty-filter-desc">
+          Tente buscar por outro termo em português simples ou limpe o filtro atual para visualizar todas as ferramentas disponíveis e planejadas.
+        </p>
+        <button type="button" id="catalog-reset-btn" class="btn">Limpar filtro</button>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Agenda Pública de Produção -->
+    <section id="agenda-publica" class="hub-section" aria-labelledby="heading-agenda">
+      <div class="section-header">
+        <div class="section-title-group">
+          <div class="section-eyebrow">2 · Agenda Pública de Produção</div>
+          <h2 id="heading-agenda" class="section-heading">Próximos Lançamentos e Fila de Votação</h2>
+          <p class="section-subtitle">
+            Transparência sobre o que está em produção imediata e o que aguarda priorização pelos votos da comunidade nos comentários do YouTube e no Telegram.
+          </p>
+        </div>
+
+        <!-- Recessed Wave Filter Controls -->
+        <div class="segmented-bar" role="group" aria-label="Filtrar ondas da Agenda Pública">
+          <button type="button" class="segmented-btn" data-wave-filter="all" aria-pressed="true">Todos (9 próximos)</button>
+          <button type="button" class="segmented-btn" data-wave-filter="launch" aria-pressed="false">Onda de Lançamento (#2–#4)</button>
+          <button type="button" class="segmented-btn" data-wave-filter="backlog" aria-pressed="false">Backlog Inicial (#5–#10)</button>
+        </div>
+      </div>
+
+      <div class="roadmap-meta-bar">
+        <span id="roadmap-count-label" class="roadmap-count-note">Exibindo 9 projetos mapeados (#2 a #10)</span>
+        <span class="roadmap-count-note">Clique em “Votar neste problema” em qualquer cartão para preparar seu voto</span>
+      </div>
+
+      <!-- Dynamic Roadmap Grid (#2 to #10) -->
+      <div id="roadmap-cards-grid" class="roadmap-grid" aria-live="polite"></div>
+
+      <!-- Audience Voting & Scope Boundary Callout -->
+      <div class="card boundary-callout" aria-label="Fronteira entre Fila Pública Gratuita e Serviço Sob Medida">
+        <div class="card-header-compact">
+          <h3 class="card-header-title">Como decidimos o que vira ferramenta aberta vs. projeto sob medida</h3>
+          <span class="status-pill">Critério Público e Objetivo</span>
+        </div>
+        <div class="boundary-grid">
+          <div class="boundary-col">
+            <div>
+              <span class="status-pill status-pill--ok"><span class="status-dot" aria-hidden="true"></span>Fila Pública Gratuita</span>
+              <h4 class="boundary-title">Dores coletivas que travam milhares de profissionais</h4>
+              <p class="boundary-desc">
+                Problemas recorrentes de alta demanda, escolhidos pelos votos nos comentários do YouTube e na comunidade do Telegram, entregues em código aberto e sem custo.
+              </p>
+              <ul class="boundary-points">
+                <li>Qualquer pessoa pode sugerir gargalos reais ou votar nos projetos <strong>#2 a #10</strong>.</li>
+                <li>Entregue sob licença MIT, sem bloqueio pago e sem captura de dados.</li>
+              </ul>
+            </div>
+            <div class="boundary-actions">
+              <button type="button" class="btn btn-sm" data-route-modal="youtube-voting">Como votar no YouTube</button>
+              <button type="button" class="btn btn-sm" data-route-modal="telegram-community">Votar no Telegram</button>
+            </div>
+          </div>
+
+          <div class="boundary-col">
+            <div>
+              <span class="status-pill status-pill--accent">Serviço Sob Medida</span>
+              <h4 class="boundary-title">Fluxos específicos ou privados da sua empresa</h4>
+              <p class="boundary-desc">
+                Dores específicas da sua operação, integrações próprias, regras internas ou fluxos privados fora da fila coletiva, resolvidos sob contrato fechado.
+              </p>
+              <ul class="boundary-points">
+                <li>Diagnóstico objetivo por perguntas claras antes de qualquer orçamento.</li>
+                <li>Escopo exato, critérios verificáveis de aceite e privacidade garantida.</li>
+              </ul>
+            </div>
+            <div class="boundary-actions">
+              <a href="#servicos-sob-medida" id="jump-to-diagnostic-btn" class="btn btn-primary btn-sm">Preencher triagem sob medida ↓</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Serviços Sob Medida (Triagem Consultiva — Camada 1) -->
+    <section id="servicos-sob-medida" class="hub-section" aria-labelledby="heading-servicos">
+      <div class="section-header">
+        <div class="section-title-group">
+          <div class="section-eyebrow">3 · Serviços Sob Medida (Triagem Consultiva — Camada 1)</div>
+          <h2 id="heading-servicos" class="section-heading">Diagnóstico Objetivo para Gargalos da Sua Operação</h2>
+          <p class="section-subtitle">
+            As ferramentas gratuitas acima provam nossa engenharia na prática. Se a sua empresa tem um gargalo próprio fora da fila coletiva, responda às quatro perguntas abaixo para estruturar o problema com clareza antes de qualquer proposta ou compromisso.
+          </p>
+        </div>
+      </div>
+
+      <div class="consultative-split">
+        <!-- Left Column: Interactive Consultative Diagnostic Builder -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-header-title">Estruturador de Diagnóstico Técnico-Operacional</h3>
+            <span class="status-pill">Sem compromisso comercial</span>
+          </div>
+
+          <div class="card-body">
+            <form id="diagnostic-form" class="form-stack" novalidate>
+              <!-- Question 1 -->
+              <div class="field-group">
+                <label for="diag-bottleneck" class="field-label">
+                  <span class="step-badge" aria-hidden="true">1</span>
+                  <span>Qual gargalo trava sua operação hoje?</span>
+                  <span class="req-tag">Obrigatório</span>
+                </label>
+                <p class="field-hint">Descreva a tarefa repetitiva, falha de arquivo ou processo manual como acontece na rotina.</p>
+                <textarea
+                  id="diag-bottleneck"
+                  class="form-textarea"
+                  placeholder="Ex.: Toda semana nossa equipe perde uma tarde inteira copiando dados de 120 relatórios em PDF de fornecedores para uma planilha interna de conferência e fechamento."
+                  aria-describedby="diag-bottleneck-err"
+                  required
+                ></textarea>
+                <p id="diag-bottleneck-err" class="field-error" role="alert" hidden>
+                  <span class="status-dot" style="background: var(--err-dot);" aria-hidden="true"></span>
+                  <span>Descreva brevemente qual gargalo trava sua operação hoje.</span>
+                </p>
+              </div>
+
+              <!-- Question 2 -->
+              <div class="field-group">
+                <div class="field-label" id="diag-env-label">
+                  <span class="step-badge" aria-hidden="true">2</span>
+                  <span>Onde a solução precisa rodar?</span>
+                </div>
+                <div class="selectable-pills" role="group" aria-labelledby="diag-env-label">
+                  <button type="button" class="choice-pill" data-diag-env="Navegador (Offline)" aria-pressed="false">Navegador (Offline)</button>
+                  <button type="button" class="choice-pill" data-diag-env="Windows" aria-pressed="false">Windows</button>
+                  <button type="button" class="choice-pill" data-diag-env="Linux" aria-pressed="false">Linux</button>
+                  <button type="button" class="choice-pill" data-diag-env="Automação / Fluxo da Empresa" aria-pressed="false">Automação / Fluxo da Empresa</button>
+                  <button type="button" class="choice-pill" data-diag-env="Ainda não sei" aria-pressed="true">Ainda não sei</button>
+                </div>
+              </div>
+
+              <!-- Question 3 -->
+              <div class="field-group">
+                <label for="diag-impact" class="field-label">
+                  <span class="step-badge" aria-hidden="true">3</span>
+                  <span>Qual o impacto prático hoje?</span>
+                  <span class="opt-tag">Recomendado</span>
+                </label>
+                <input
+                  type="text"
+                  id="diag-impact"
+                  class="form-input"
+                  placeholder="Ex.: Cerca de 5 horas semanais de retrabalho manual e risco de erro em valores digitados."
+                />
+              </div>
+
+              <!-- Question 4 -->
+              <div class="field-group">
+                <label for="diag-proof" class="field-label">
+                  <span class="step-badge" aria-hidden="true">4</span>
+                  <span>Qual resultado verificável prova que o problema foi resolvido?</span>
+                  <span class="req-tag">Obrigatório</span>
+                </label>
+                <p class="field-hint">Defina o resultado concreto que você poderá testar na prática ao receber a entrega.</p>
+                <input
+                  type="text"
+                  id="diag-proof"
+                  class="form-input"
+                  placeholder="Ex.: Selecionar a pasta com os 120 PDFs e gerar a planilha consolidada sem divergência em até 1 minuto."
+                  aria-describedby="diag-proof-err"
+                  required
+                />
+                <p id="diag-proof-err" class="field-error" role="alert" hidden>
+                  <span class="status-dot" style="background: var(--err-dot);" aria-hidden="true"></span>
+                  <span>Informe qual resultado prático comprova que o problema foi resolvido.</span>
+                </p>
+              </div>
+
+              <!-- Optional Contact / Context -->
+              <div class="field-group">
+                <div class="contact-optional-grid">
+                  <div>
+                    <label for="diag-contact-name" class="sub-label">Nome ou empresa (opcional)</label>
+                    <input
+                      type="text"
+                      id="diag-contact-name"
+                      class="form-input"
+                      placeholder="Ex.: Carlos · Distribuidora Sul"
+                    />
+                  </div>
+                  <div>
+                    <label for="diag-contact-hours" class="sub-label">Horário comercial preferencial (opcional)</label>
+                    <input
+                      type="text"
+                      id="diag-contact-hours"
+                      class="form-input"
+                      placeholder="Ex.: Terça a quinta, das 14h às 17h"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="diagnostic-actions-row">
+                <button type="submit" class="btn btn-primary">Gerar resumo para triagem</button>
+                <button type="button" id="diag-clear-btn" class="btn btn-subtle">Limpar respostas</button>
+              </div>
+            </form>
+
+            <!-- Compiled Monospace Diagnostic Output -->
+            <div id="diagnostic-output-container" class="diagnostic-output-box" hidden>
+              <div class="diagnostic-output-header">
+                <span class="diagnostic-output-title">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                  </svg>
+                  Resumo pronto para triagem inicial
+                </span>
+                <span class="status-pill status-pill--ok"><span class="status-dot" aria-hidden="true"></span>Validado localmente</span>
+              </div>
+              <pre id="diagnostic-output-pre" class="diagnostic-pre"></pre>
+              <div class="diagnostic-output-actions">
+                <button type="button" id="copy-diagnostic-btn" class="btn btn-primary btn-sm">Copiar diagnóstico</button>
+                <button type="button" id="send-telegram-diag-btn" class="btn btn-sm">Encaminhar pelo Telegram</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Contractual Protection Summary (Always Visible) -->
+        <aside class="card" aria-labelledby="contract-guarantees-title">
+          <div class="card-header">
+            <h3 id="contract-guarantees-title" class="card-header-title">Proteções de Contrato em Escopo Fechado</h3>
+            <span class="status-pill status-pill--ok"><span class="status-dot" aria-hidden="true"></span>Sempre aplicado</span>
+          </div>
+          <div class="card-body">
+            <p class="boundary-desc">
+              Nenhum trabalho pago começa no improviso, sem prazo ou por hora aberta. Caso o diagnóstico avance, a execução só inicia após assinatura de um contrato simples de escopo fechado garantindo quatro pontos:
+            </p>
+
+            <ul class="contract-checklist">
+              <li class="contract-item">
+                <span class="contract-check-icon" aria-hidden="true">✓</span>
+                <div class="contract-item-text">
+                  <strong>1. Escopo exato e fora de escopo</strong>
+                  Descrição clara em português do que será entregue e do que não faz parte do pacote, protegendo os dois lados contra cobranças ou exigências fora do combinado.
+                </div>
+              </li>
+              <li class="contract-item">
+                <span class="contract-check-icon" aria-hidden="true">✓</span>
+                <div class="contract-item-text">
+                  <strong>2. Critérios binários observáveis de entrega</strong>
+                  Condições objetivas e testáveis (funciona ou não funciona diante dos arquivos combinados) para aprovar a entrega sem interpretações vagas.
+                </div>
+              </li>
+              <li class="contract-item">
+                <span class="contract-check-icon" aria-hidden="true">✓</span>
+                <div class="contract-item-text">
+                  <strong>3. Limite claro de revisões</strong>
+                  Número definido de rodadas de ajuste fino dentro do escopo contratado, mantendo previsibilidade de custo e calendário.
+                </div>
+              </li>
+              <li class="contract-item">
+                <span class="contract-check-icon" aria-hidden="true">✓</span>
+                <div class="contract-item-text">
+                  <strong>4. Privacidade, consentimento e entrega pronta para rodar</strong>
+                  Uso restrito apenas a amostras autorizadas, com <em>entrega preferencial empacotada e pronta para rodar</em> — evitando acesso remoto ou intervenção na máquina do cliente quando desnecessário.
+                </div>
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Sustentabilidade Transparente -->
+    <section id="apoiar" class="hub-section" aria-labelledby="heading-apoiar">
+      <div class="section-header">
+        <div class="section-title-group">
+          <div class="section-eyebrow">4 · Sustentabilidade Transparente</div>
+          <h2 id="heading-apoiar" class="section-heading">Apoio Voluntário 100% Opt-In, Patrocínios e Comunidade</h2>
+          <p class="section-subtitle">
+            Toda ferramenta pública deste Hub permanece 100% gratuita, completa e de código aberto independentemente de doações. Quem economiza tempo ou dinheiro com as soluções pode apoiar voluntariamente a produção dos próximos itens da fila aberta.
+          </p>
+        </div>
+      </div>
+
+      <div class="sustainability-split">
+        <!-- Left Column: Voluntary Support & Anchoring Module -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-header-title">Apoio Voluntário Transparente</h3>
+            <span class="status-pill status-pill--ok"><span class="status-dot" aria-hidden="true"></span>Zero paywall</span>
+          </div>
+
+          <div class="card-body">
+            <!-- Transparent Anchoring Metrics Bar + Explicit Prototype Review Toggle -->
+            <div class="anchoring-panel" aria-label="Métricas públicas de transparência de apoio">
+              <div class="anchoring-top-bar">
+                <span class="anchoring-label">Transparência de Apoios Registrados</span>
+                <div class="segmented-bar" role="group" aria-label="Alternar estado de revisão do protótipo para métricas">
+                  <button
+                    type="button"
+                    class="segmented-btn"
+                    data-anchoring-mode="initial"
+                    aria-pressed="true"
+                  >
+                    Visualizar: Estado inicial (R$ 0)
+                  </button>
+                  <button
+                    type="button"
+                    class="segmented-btn"
+                    data-anchoring-mode="populated"
+                    aria-pressed="false"
+                  >
+                    Visualizar: Exemplo com métricas populadas
+                  </button>
+                </div>
+              </div>
+
+              <div class="metrics-grid">
+                <div class="metric-box">
+                  <div class="metric-name">Valor médio das doações</div>
+                  <div id="metric-avg" class="metric-value">R$ 0,00</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-name">Maior doação registrada</div>
+                  <div id="metric-max" class="metric-value">R$ 0,00</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-name">Total de apoiadores</div>
+                  <div id="metric-count" class="metric-value">0</div>
+                </div>
+              </div>
+
+              <div class="anchoring-status-note">
+                <span id="anchoring-state-badge" class="status-pill">Ainda sem registros — seja o primeiro apoiador</span>
+              </div>
+            </div>
+
+            <!-- Interactive Contribution & Privacy Configurator -->
+            <div class="form-stack">
+              <div class="field-group">
+                <div class="field-label" id="support-amount-label">
+                  <span>Escolha um valor de contribuição voluntária (BRL)</span>
+                </div>
+                <div class="selectable-pills" role="group" aria-labelledby="support-amount-label">
+                  <button type="button" class="choice-pill" data-support-amount="20" aria-pressed="false">R$ 20</button>
+                  <button type="button" class="choice-pill" data-support-amount="50" aria-pressed="true">R$ 50</button>
+                  <button type="button" class="choice-pill" data-support-amount="100" aria-pressed="false">R$ 100</button>
+                  <button type="button" class="choice-pill" data-support-amount="custom" aria-pressed="false">Outro valor</button>
+                </div>
+
+                <div id="custom-amount-container" class="custom-amount-wrap" hidden>
+                  <label for="custom-brl-input" class="sub-label">Informe o valor em reais (maior que zero)</label>
+                  <div class="currency-input-group">
+                    <span class="currency-prefix">R$</span>
+                    <input
+                      type="text"
+                      inputmode="decimal"
+                      id="custom-brl-input"
+                      class="currency-input"
+                      placeholder="Ex.: 35,00"
+                      aria-describedby="support-amount-err"
+                    />
+                  </div>
+                </div>
+
+                <p id="support-amount-err" class="field-error" role="alert" hidden>
+                  <span class="status-dot" style="background: var(--err-dot);" aria-hidden="true"></span>
+                  <span>Informe um valor numérico em reais maior que R$ 0,00.</span>
+                </p>
+              </div>
+
+              <!-- Anonymous-by-default Opt-in Recognition -->
+              <div class="recognition-box">
+                <div class="pill-row">
+                  <span id="recognition-status-badge" class="status-pill">Reconhecimento: Anônimo por padrão</span>
+                </div>
+
+                <label class="checkbox-label" for="optin-public-name">
+                  <input type="checkbox" id="optin-public-name" class="checkbox-input" />
+                  <span>Autorizo exibir meu nome publicamente na lista de apoiadores</span>
+                </label>
+
+                <p class="field-hint">
+                  Desmarcado por padrão para proteger sua privacidade. Sem autorização expressa, nenhum nome ou identificador pessoal é publicado.
+                </p>
+
+                <div id="public-name-fields" class="public-name-reveal" hidden>
+                  <label for="supporter-public-name" class="sub-label">Nome para exibição pública (opcional)</label>
+                  <input
+                    type="text"
+                    id="supporter-public-name"
+                    class="form-input"
+                    placeholder="Ex.: Fernanda Lima ou Estúdio Criativo Norte"
+                    maxlength="60"
+                  />
+                  <div id="supporter-credit-preview" class="credit-preview-line" aria-live="polite">
+                    Prévia na lista pública: <strong>Apoiador(a) anônimo(a)</strong> (digite um nome acima se desejar exibi-lo)
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <button type="button" id="prepare-support-btn" class="btn btn-primary">Preparar apoio voluntário</button>
+              </div>
+
+              <div id="support-confirmation-box" class="support-summary-box" role="status" aria-live="polite" hidden></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Aligned Sponsorships & Telegram Community -->
+        <div class="companion-stack">
+          <div class="card">
+            <div class="card-header-compact">
+              <h3 class="card-header-title">Patrocínios e Divulgação Alinhada</h3>
+              <span class="status-pill">Independência Editorial</span>
+            </div>
+            <div class="card-body">
+              <p class="boundary-desc">
+                Empresas com ferramentas honestas, infraestrutura útil ou serviços alinhados a profissionais brasileiros podem patrocinar vídeos do canal e ciclos de desenvolvimento aberto.
+              </p>
+              <ul class="companion-list">
+                <li><strong>Código e opinião inegociáveis:</strong> patrocinadores nunca alteram recomendações técnicas nem inserem rastreadores nas ferramentas abertas.</li>
+                <li><strong>Identificação transparente:</strong> toda menção comercial segue sinalização clara e direta para o público.</li>
+              </ul>
+              <button type="button" class="btn btn-sm" data-route-modal="sponsorship-inquiry">Consultar diretrizes de patrocínio</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header-compact">
+              <h3 class="card-header-title">Comunidade Aberta no Telegram</h3>
+              <span class="status-pill status-pill--accent">Canal Oficial</span>
+            </div>
+            <div class="card-body">
+              <p class="boundary-desc">
+                Ponto central de acompanhamento sem algoritmos e sem excesso de mensagens:
+              </p>
+              <ul class="companion-list">
+                <li>Avisos imediatos quando cada nova ferramenta aberta entra no ar.</li>
+                <li>Enquetes objetivas para desempatar prioridades da Agenda Pública (como o Projeto <strong>#10</strong>).</li>
+                <li>Canal direto para encaminhar o resumo gerado na Triagem Sob Medida.</li>
+              </ul>
+              <button type="button" class="btn btn-sm" data-route-modal="telegram-community">Acessar informações da comunidade</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Footer -->
+  <footer class="site-footer">
+    <div class="shell-container footer-inner">
+      <div>
+        <strong>A Máquina Mente</strong> · Ferramentas públicas sob Licença MIT. Feito no Brasil.
+      </div>
+      <div class="footer-privacy-pill">
+        <span class="status-dot" style="background: var(--ok-dot);" aria-hidden="true"></span>
+        <span>Zero rastreadores invasivos · Zero login · Código aberto</span>
+      </div>
+      <nav class="footer-links" aria-label="Atalhos do rodapé">
+        <a href="#ferramentas">Ferramentas</a>
+        <a href="#agenda-publica">Agenda Pública</a>
+        <a href="#servicos-sob-medida">Serviços Sob Medida</a>
+        <a href="#apoiar">Apoiar</a>
+        <a href="#topo">Topo ↑</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Accessible Route & Action Feedback Modal (Prevents Any Dead Link or Fake External Redirect) -->
+  <div id="route-feedback-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="card-header">
+        <h3 id="modal-title" class="card-header-title">Detalhes da Rota</h3>
+        <span id="modal-badge" class="status-pill status-pill--accent">Destino</span>
+      </div>
+      <div class="modal-body">
+        <p id="modal-description" style="margin: 0;"></p>
+        <div id="modal-route-display" class="modal-route-box"></div>
+        <p id="modal-note" class="field-hint" style="margin: 0;"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="modal-copy-btn" class="btn btn-subtle btn-sm">Copiar referência</button>
+        <button type="button" id="modal-close-btn" class="btn btn-primary btn-sm">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function reportRuntimeError(msg) {
+        var banner = document.getElementById('runtime-error-banner');
+        var textEl = document.getElementById('runtime-error-message');
+        if (banner && textEl) {
+          textEl.textContent = String(msg || 'Falha inesperada na inicialização.');
+          banner.hidden = false;
+        }
+      }
+
+      window.addEventListener('error', function (e) {
+        reportRuntimeError(e && e.message ? e.message : 'Erro de script em tempo de execução.');
+      });
+
+      window.addEventListener('unhandledrejection', function (e) {
+        var reason = e && e.reason ? (e.reason.message || String(e.reason)) : 'Promessa rejeitada sem tratamento.';
+        reportRuntimeError(reason);
+      });
+
+      try {
+        /* =========================================================
+           1. THEME POLARITY (Claro / Escuro / Sistema + localStorage)
+           ========================================================= */
+        var themeButtons = Array.prototype.slice.call(document.querySelectorAll('[data-theme-option]'));
+        var darkMediaQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+        function getStoredThemePref() {
+          try {
+            var val = window.localStorage.getItem('amm_theme_pref');
+            if (val === 'light' || val === 'dark' || val === 'system') return val;
+          } catch (err) {
+            /* Storage blocked in restricted environments */
+          }
+          return document.documentElement.getAttribute('data-theme-pref') || 'system';
+        }
+
+        function applyThemePreference(pref, persist) {
+          var prefersDark = darkMediaQuery ? darkMediaQuery.matches : false;
+          var resolved = pref === 'system' ? (prefersDark ? 'dark' : 'light') : pref;
+          document.documentElement.setAttribute('data-theme', resolved);
+          document.documentElement.setAttribute('data-theme-pref', pref);
+
+          if (persist) {
+            try {
+              window.localStorage.setItem('amm_theme_pref', pref);
+            } catch (err) {
+              /* Ignore storage quota/sandbox restrictions */
+            }
+          }
+
+          themeButtons.forEach(function (btn) {
+            var isMatch = btn.getAttribute('data-theme-option') === pref;
+            btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+          });
+        }
+
+        themeButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var chosen = btn.getAttribute('data-theme-option');
+            applyThemePreference(chosen, true);
+          });
+        });
+
+        if (darkMediaQuery) {
+          var handleSystemThemeChange = function () {
+            if (getStoredThemePref() === 'system') {
+              applyThemePreference('system', false);
+            }
+          };
+          if (typeof darkMediaQuery.addEventListener === 'function') {
+            darkMediaQuery.addEventListener('change', handleSystemThemeChange);
+          } else if (typeof darkMediaQuery.addListener === 'function') {
+            darkMediaQuery.addListener(handleSystemThemeChange);
+          }
+        }
+
+        applyThemePreference(getStoredThemePref(), false);
+
+        /* =========================================================
+           2. INLINE DATA: FEATURED #1 + ROADMAP #2–#10 (STRICT PARITY)
+           ========================================================= */
+        var FEATURED_PROJECT = {
+          id: 1,
+          code: '#1',
+          status: 'available',
+          title: 'Gerador Permanente de QR Code Estático (Sem PIX)',
+          keywords: 'qr code estatico permanente sem pix url whatsapp wi-fi wifi vcard cartao visita texto simples svg png pdf grafica impressao iso 18004 offline navegador'
+        };
+
+        var ROADMAP_PROJECTS = [
+          {
+            id: 2,
+            code: '#2',
+            wave: 'launch',
+            waveLabel: 'Onda de Lançamento',
+            platform: 'Navegador (Offline)',
+            title: 'Corretor de Planilhas Quebradas no Excel',
+            description: 'Corrige acentos corrompidos (como Ã§Ã£o), colunas fora de lugar e números longos de CPF, CNPJ e chaves de NF-e que viram 3,52E+43 ao abrir no Excel — processado 100% offline no navegador.',
+            keywords: 'planilhas quebradas excel acentos corrompidos cpf cnpj chave nfe notacao cientifica separador colunas csv navegador offline'
+          },
+          {
+            id: 3,
+            code: '#3',
+            wave: 'launch',
+            waveLabel: 'Onda de Lançamento',
+            platform: 'Navegador (Offline)',
+            title: 'Estúdio Offline em Lote para Fotos de Produto',
+            description: 'Remoção local de fundo, conversão de WebP para JPG ou PNG e redimensionamento com compressão em lote no navegador, calibrado para notebooks comuns de escritório sem travar.',
+            keywords: 'fotos produto imagem remover fundo webp jpg png lote redimensionamento compressao catalogo loja e-commerce notebook escritorio'
+          },
+          {
+            id: 4,
+            code: '#4',
+            wave: 'launch',
+            waveLabel: 'Onda de Lançamento',
+            platform: 'Navegador (Offline)',
+            title: 'Consolidador Offline de XML (NFS-e Nacional + NF-e)',
+            description: 'Leitura local de arquivos XML já baixados para visualização de DANFSe e geração de planilha organizada de conferência e preparação CBS/IBS, sem pedir certificado digital A1 ou A3.',
+            keywords: 'xml nfse nacional nfe nota fiscal danfse planilha cbs ibs contabilidade impostos sem certificado a1 a3 offline'
+          },
+          {
+            id: 5,
+            code: '#5',
+            wave: 'backlog',
+            waveLabel: 'Backlog Inicial',
+            platform: 'Navegador (Offline)',
+            title: 'Exportador Offline de Backup do WhatsApp (.txt/.zip) para PDF Pesquisável',
+            description: 'Converte backups oficiais exportados pelo próprio usuário (.txt ou .zip) em documento PDF limpo, organizado e pesquisável no formato brasileiro DD/MM/AAAA, sem uso de bots.',
+            keywords: 'whatsapp backup conversa txt zip pdf pesquisavel data dd/mm/aaaa comprovante atendimento sem bots'
+          },
+          {
+            id: 6,
+            code: '#6',
+            wave: 'backlog',
+            waveLabel: 'Backlog Inicial',
+            platform: 'Navegador (Offline)',
+            title: 'Gerador Offline de Orçamento e Proposta Comercial em PDF',
+            description: 'Monta propostas e orçamentos de página única limpa em pt-BR com CPF/CNPJ, condições claras, validade e valor escrito também por extenso — sem marca d’água e sem login.',
+            keywords: 'orcamento proposta comercial pdf pagina unica cpf cnpj valor por extenso autonomo prestador servico sem marca dagua'
+          },
+          {
+            id: 7,
+            code: '#7',
+            wave: 'backlog',
+            waveLabel: 'Backlog Inicial',
+            platform: 'Navegador (Offline)',
+            title: 'Recortador Offline Ilimitado de Etiquetas 100×150 mm de Marketplace',
+            description: 'Ajusta folhas de envio do Mercado Livre, Shopee e Correios para impressão térmica 100×150 mm com remoção opcional da Declaração de Conteúdo, sem enviar dados de clientes.',
+            keywords: 'etiquetas envio 100x150 termica zebra mercado livre shopee correios declaracao conteudo marketplace e-commerce'
+          },
+          {
+            id: 8,
+            code: '#8',
+            wave: 'backlog',
+            waveLabel: 'Backlog Inicial',
+            platform: 'Extensão Auditada',
+            title: 'Captura de Rolagem Aninhada, Tarja LGPD Irreversível e PDF Vetorial',
+            description: 'Extensão aberta e auditada para capturar páginas longas, sistemas internos e conversas completas de IA, aplicando tarja irreversível LGPD e salvando em PDF vetorial com texto selecionável.',
+            keywords: 'captura tela print rolagem longa aninhada tarja lgpd ocultacao dados sensiveis conversas ia pdf vetorial extensao'
+          },
+          {
+            id: 9,
+            code: '#9',
+            wave: 'backlog',
+            waveLabel: 'Backlog Inicial',
+            platform: 'Desktop Windows',
+            title: 'Extrator Offline em Lote de OCR e Tabelas de PDF Escaneado para Excel',
+            description: 'Aplicativo desktop para Windows dedicado a ler em lote notas, recibos e extratos escaneados como imagem (OCR), extraindo tabelas direto para o Excel sem nuvem.',
+            keywords: 'ocr pdf escaneado imagem tabela para excel lote notas recibos extratos aplicativo desktop windows'
+          },
+          {
+            id: 10,
+            code: '#10',
+            wave: 'backlog',
+            waveLabel: 'Backlog Inicial',
+            platform: 'Decisão por Voto',
+            title: 'Comparador Visual Offline de PDF ou Auditor de Fórmulas Excel',
+            description: 'Ferramenta de foco único a definir pelo voto direto da audiência: comparação lado a lado entre versões de documentos PDF ou auditoria visual de fórmulas e erros em planilhas Excel.',
+            keywords: 'comparador visual pdf versoes contrato auditor formulas excel voto audiencia escolha'
+          }
+        ];
+
+        function normalizeText(str) {
+          return String(str || '')
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase()
+            .trim();
+        }
+
+        function escapeHtml(str) {
+          return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        }
+
+        function createRoadmapCardHtml(item) {
+          var badgeClass = item.wave === 'launch' ? 'status-pill status-pill--warn' : 'status-pill';
+          var dotHtml = item.wave === 'launch' ? '<span class="status-dot" aria-hidden="true"></span>' : '';
+          return (
+            '<article class="card project-card" aria-label="Projeto ' + escapeHtml(item.code) + ' — ' + escapeHtml(item.title) + '">' +
+              '<div class="project-card-top">' +
+                '<div class="project-card-badges">' +
+                  '<span class="project-id-tag">' + escapeHtml(item.code) + '</span>' +
+                  '<span class="' + badgeClass + '">' + dotHtml + escapeHtml(item.waveLabel) + '</span>' +
+                '</div>' +
+                '<h3 class="project-card-title">' + escapeHtml(item.title) + '</h3>' +
+                '<p class="project-card-desc">' + escapeHtml(item.description) + '</p>' +
+              '</div>' +
+              '<div class="project-card-footer">' +
+                '<span class="platform-tag">' + escapeHtml(item.platform) + '</span>' +
+                '<button type="button" class="btn btn-subtle btn-sm" data-vote-project="' + item.id + '">Votar neste problema</button>' +
+              '</div>' +
+            '</article>'
+          );
+        }
+
+        /* =========================================================
+           3. SECTION 1: ACCORDION, SEARCH & STATUS FILTER
+           ========================================================= */
+        var howtoBtn = document.getElementById('howto-toggle-btn');
+        var howtoPanel = document.getElementById('howto-panel-1');
+
+        if (howtoBtn && howtoPanel) {
+          howtoBtn.addEventListener('click', function () {
+            var expanded = howtoBtn.getAttribute('aria-expanded') === 'true';
+            howtoBtn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+            howtoPanel.hidden = expanded;
+          });
+        }
+
+        var searchInput = document.getElementById('catalog-search-input');
+        var searchClearBtn = document.getElementById('catalog-search-clear');
+        var statusButtons = Array.prototype.slice.call(document.querySelectorAll('[data-catalog-status]'));
+        var featuredCard = document.getElementById('featured-tool-card');
+        var upcomingMatchesWrap = document.getElementById('catalog-upcoming-matches');
+        var upcomingMatchesLabel = document.getElementById('catalog-upcoming-matches-label');
+        var upcomingMatchesGrid = document.getElementById('catalog-upcoming-grid');
+        var emptyFilterState = document.getElementById('catalog-empty-state');
+        var resetFilterBtn = document.getElementById('catalog-reset-btn');
+
+        var currentCatalogStatus = 'all';
+
+        function renderCatalogFilter() {
+          var rawQuery = searchInput ? searchInput.value : '';
+          var query = normalizeText(rawQuery);
+
+          if (searchClearBtn) {
+            searchClearBtn.hidden = rawQuery.length === 0;
+          }
+
+          var featuredSearchText = normalizeText(
+            FEATURED_PROJECT.code + ' ' + FEATURED_PROJECT.title + ' ' + FEATURED_PROJECT.keywords
+          );
+          var featuredMatchesStatus = (currentCatalogStatus === 'all' || currentCatalogStatus === 'available');
+          var featuredMatchesQuery = !query || featuredSearchText.indexOf(query) !== -1;
+          var showFeatured = featuredMatchesStatus && featuredMatchesQuery;
+
+          var matchingUpcoming = [];
+          if (currentCatalogStatus === 'all' || currentCatalogStatus === 'upcoming') {
+            matchingUpcoming = ROADMAP_PROJECTS.filter(function (proj) {
+              if (!query) return true;
+              var haystack = normalizeText(
+                proj.code + ' ' + proj.title + ' ' + proj.description + ' ' + proj.platform + ' ' + proj.keywords
+              );
+              return haystack.indexOf(query) !== -1;
+            });
+          }
+
+          if (featuredCard) {
+            featuredCard.hidden = !showFeatured;
+          }
+
+          var showUpcomingInCatalog = (currentCatalogStatus === 'upcoming' || query.length > 0) && matchingUpcoming.length > 0;
+          if (upcomingMatchesWrap && upcomingMatchesGrid && upcomingMatchesLabel) {
+            if (showUpcomingInCatalog) {
+              upcomingMatchesLabel.textContent =
+                matchingUpcoming.length === 1
+                  ? '1 projeto correspondente na Agenda Pública (Em breve)'
+                  : matchingUpcoming.length + ' projetos correspondentes na Agenda Pública (Em breve)';
+              upcomingMatchesGrid.innerHTML = matchingUpcoming.map(createRoadmapCardHtml).join('');
+              upcomingMatchesWrap.hidden = false;
+            } else {
+              upcomingMatchesGrid.innerHTML = '';
+              upcomingMatchesWrap.hidden = true;
+            }
+          }
+
+          var totalMatches = (showFeatured ? 1 : 0) + matchingUpcoming.length;
+          if (emptyFilterState) {
+            emptyFilterState.hidden = totalMatches > 0;
+          }
+        }
+
+        statusButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            currentCatalogStatus = btn.getAttribute('data-catalog-status') || 'all';
+            statusButtons.forEach(function (b) {
+              b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+            });
+            renderCatalogFilter();
+          });
+        });
+
+        if (searchInput) {
+          searchInput.addEventListener('input', renderCatalogFilter);
+        }
+
+        if (searchClearBtn && searchInput) {
+          searchClearBtn.addEventListener('click', function () {
+            searchInput.value = '';
+            searchInput.focus();
+            renderCatalogFilter();
+          });
+        }
+
+        if (resetFilterBtn && searchInput) {
+          resetFilterBtn.addEventListener('click', function () {
+            searchInput.value = '';
+            currentCatalogStatus = 'all';
+            statusButtons.forEach(function (b) {
+              b.setAttribute('aria-pressed', b.getAttribute('data-catalog-status') === 'all' ? 'true' : 'false');
+            });
+            renderCatalogFilter();
+            searchInput.focus();
+          });
+        }
+
+        renderCatalogFilter();
+
+        /* =========================================================
+           4. SECTION 2: AGENDA PÚBLICA WAVE FILTER
+           ========================================================= */
+        var waveButtons = Array.prototype.slice.call(document.querySelectorAll('[data-wave-filter]'));
+        var roadmapGridEl = document.getElementById('roadmap-cards-grid');
+        var roadmapCountLabel = document.getElementById('roadmap-count-label');
+        var currentWave = 'all';
+
+        function renderRoadmapSection() {
+          var filtered = ROADMAP_PROJECTS.filter(function (item) {
+            if (currentWave === 'all') return true;
+            return item.wave === currentWave;
+          });
+
+          if (roadmapGridEl) {
+            roadmapGridEl.innerHTML = filtered.map(createRoadmapCardHtml).join('');
+          }
+
+          if (roadmapCountLabel) {
+            if (currentWave === 'launch') {
+              roadmapCountLabel.textContent = 'Exibindo 3 projetos da Onda de Lançamento (#2 a #4)';
+            } else if (currentWave === 'backlog') {
+              roadmapCountLabel.textContent = 'Exibindo 6 projetos do Backlog Inicial (#5 a #10)';
+            } else {
+              roadmapCountLabel.textContent = 'Exibindo 9 projetos mapeados (#2 a #10)';
+            }
+          }
+        }
+
+        waveButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            currentWave = btn.getAttribute('data-wave-filter') || 'all';
+            waveButtons.forEach(function (b) {
+              b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+            });
+            renderRoadmapSection();
+          });
+        });
+
+        renderRoadmapSection();
+
+        /* Smooth jump to diagnostic builder focuses Question 1 */
+        var jumpDiagBtn = document.getElementById('jump-to-diagnostic-btn');
+        var diagBottleneckInput = document.getElementById('diag-bottleneck');
+        if (jumpDiagBtn && diagBottleneckInput) {
+          jumpDiagBtn.addEventListener('click', function () {
+            window.setTimeout(function () {
+              diagBottleneckInput.focus({ preventScroll: true });
+            }, 350);
+          });
+        }
+
+        /* =========================================================
+           5. SECTION 3: SERVIÇOS SOB MEDIDA (DIAGNOSTIC BUILDER)
+           ========================================================= */
+        var diagForm = document.getElementById('diagnostic-form');
+        var diagEnvPills = Array.prototype.slice.call(document.querySelectorAll('[data-diag-env]'));
+        var diagImpactInput = document.getElementById('diag-impact');
+        var diagProofInput = document.getElementById('diag-proof');
+        var diagNameInput = document.getElementById('diag-contact-name');
+        var diagHoursInput = document.getElementById('diag-contact-hours');
+        var diagBottleneckErr = document.getElementById('diag-bottleneck-err');
+        var diagProofErr = document.getElementById('diag-proof-err');
+        var diagOutputContainer = document.getElementById('diagnostic-output-container');
+        var diagOutputPre = document.getElementById('diagnostic-output-pre');
+        var diagClearBtn = document.getElementById('diag-clear-btn');
+        var copyDiagBtn = document.getElementById('copy-diagnostic-btn');
+        var sendTelegramDiagBtn = document.getElementById('send-telegram-diag-btn');
+
+        var selectedDiagEnv = 'Ainda não sei';
+        var lastCompiledDiagnostic = '';
+
+        diagEnvPills.forEach(function (pill) {
+          pill.addEventListener('click', function () {
+            selectedDiagEnv = pill.getAttribute('data-diag-env') || 'Ainda não sei';
+            diagEnvPills.forEach(function (p) {
+              p.setAttribute('aria-pressed', p === pill ? 'true' : 'false');
+            });
+          });
+        });
+
+        function setFieldError(inputEl, errEl, hasError) {
+          if (!inputEl || !errEl) return;
+          if (hasError) {
+            inputEl.setAttribute('aria-invalid', 'true');
+            errEl.hidden = false;
+          } else {
+            inputEl.removeAttribute('aria-invalid');
+            errEl.hidden = true;
+          }
+        }
+
+        if (diagBottleneckInput) {
+          diagBottleneckInput.addEventListener('input', function () {
+            if (diagBottleneckInput.value.trim().length > 0) {
+              setFieldError(diagBottleneckInput, diagBottleneckErr, false);
+            }
+          });
+        }
+
+        if (diagProofInput) {
+          diagProofInput.addEventListener('input', function () {
+            if (diagProofInput.value.trim().length > 0) {
+              setFieldError(diagProofInput, diagProofErr, false);
+            }
+          });
+        }
+
+        if (diagForm) {
+          diagForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var bottleneckVal = diagBottleneckInput ? diagBottleneckInput.value.trim() : '';
+            var proofVal = diagProofInput ? diagProofInput.value.trim() : '';
+            var impactVal = diagImpactInput ? diagImpactInput.value.trim() : '';
+            var nameVal = diagNameInput ? diagNameInput.value.trim() : '';
+            var hoursVal = diagHoursInput ? diagHoursInput.value.trim() : '';
+
+            var missingBottleneck = bottleneckVal.length === 0;
+            var missingProof = proofVal.length === 0;
+
+            setFieldError(diagBottleneckInput, diagBottleneckErr, missingBottleneck);
+            setFieldError(diagProofInput, diagProofErr, missingProof);
+
+            if (missingBottleneck) {
+              diagBottleneckInput.focus();
+              return;
+            }
+            if (missingProof) {
+              diagProofInput.focus();
+              return;
+            }
+
+            var lines = [
+              '=== TRIAGEM SOB MEDIDA · A MÁQUINA MENTE ===',
+              '',
+              '1. Gargalo atual na operação:',
+              '   ' + bottleneckVal,
+              '',
+              '2. Ambiente onde precisa rodar:',
+              '   ' + selectedDiagEnv,
+              '',
+              '3. Impacto prático hoje:',
+              '   ' + (impactVal || 'Não informado'),
+              '',
+              '4. Resultado verificável esperado (critério de aceite):',
+              '   ' + proofVal,
+              '',
+              '5. Contexto / contato opcional:',
+              '   Identificação: ' + (nameVal || 'Não informada'),
+              '   Horário comercial preferencial: ' + (hoursVal || 'Não informado'),
+              '',
+              'Condição padrão: Execução somente mediante contrato simples de escopo fechado,',
+              'critérios binários observáveis, limite de revisões e entrega pronta para rodar.'
+            ];
+
+            lastCompiledDiagnostic = lines.join('\n');
+            if (diagOutputPre && diagOutputContainer) {
+              diagOutputPre.textContent = lastCompiledDiagnostic;
+              diagOutputContainer.hidden = false;
+              if (copyDiagBtn) {
+                copyDiagBtn.textContent = 'Copiar diagnóstico';
+              }
+            }
+          });
+        }
+
+        if (diagClearBtn) {
+          diagClearBtn.addEventListener('click', function () {
+            if (diagForm) diagForm.reset();
+            selectedDiagEnv = 'Ainda não sei';
+            diagEnvPills.forEach(function (p) {
+              p.setAttribute('aria-pressed', p.getAttribute('data-diag-env') === 'Ainda não sei' ? 'true' : 'false');
+            });
+            setFieldError(diagBottleneckInput, diagBottleneckErr, false);
+            setFieldError(diagProofInput, diagProofErr, false);
+            lastCompiledDiagnostic = '';
+            if (diagOutputContainer) diagOutputContainer.hidden = true;
+          });
+        }
+
+        function copyTextSafe(text, onDone) {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(text).then(function () {
+              onDone(true);
+            }).catch(function () {
+              fallbackCopy(text, onDone);
+            });
+          } else {
+            fallbackCopy(text, onDone);
+          }
+        }
+
+        function fallbackCopy(text, onDone) {
+          try {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            onDone(true);
+          } catch (err) {
+            onDone(false);
+          }
+        }
+
+        if (copyDiagBtn) {
+          copyDiagBtn.addEventListener('click', function () {
+            if (!lastCompiledDiagnostic) return;
+            copyTextSafe(lastCompiledDiagnostic, function (ok) {
+              copyDiagBtn.textContent = ok ? 'Diagnóstico copiado ✓' : 'Selecione o texto acima para copiar';
+              window.setTimeout(function () {
+                copyDiagBtn.textContent = 'Copiar diagnóstico';
+              }, 2600);
+            });
+          });
+        }
+
+        if (sendTelegramDiagBtn) {
+          sendTelegramDiagBtn.addEventListener('click', function () {
+            if (!lastCompiledDiagnostic) return;
+            copyTextSafe(lastCompiledDiagnostic, function () {
+              openModalWithConfig({
+                title: 'Encaminhar Triagem pelo Telegram',
+                badge: 'Resumo Copiado',
+                description: 'Seu resumo estruturado já foi copiado para a área de transferência. No ambiente oficial publicado, este botão abre o atendimento de triagem da A Máquina Mente no Telegram para você colar o diagnóstico sem formulários externos nem cadastro.',
+                routeText: 'Destino de triagem: Canal / Triagem Oficial Telegram — A Máquina Mente',
+                copyValue: lastCompiledDiagnostic,
+                copyButtonLabel: 'Copiar diagnóstico novamente',
+                note: 'Nenhum dado foi enviado automaticamente a servidores terceiros.'
+              }, sendTelegramDiagBtn);
+            });
+          });
+        }
+
+        /* =========================================================
+           6. SECTION 4: VOLUNTARY SUPPORT & ANCHORING TOGGLE
+           ========================================================= */
+        var anchoringBtns = Array.prototype.slice.call(document.querySelectorAll('[data-anchoring-mode]'));
+        var metricAvgEl = document.getElementById('metric-avg');
+        var metricMaxEl = document.getElementById('metric-max');
+        var metricCountEl = document.getElementById('metric-count');
+        var anchoringStateBadge = document.getElementById('anchoring-state-badge');
+
+        function setAnchoringMode(mode) {
+          anchoringBtns.forEach(function (btn) {
+            btn.setAttribute('aria-pressed', btn.getAttribute('data-anchoring-mode') === mode ? 'true' : 'false');
+          });
+
+          if (mode === 'populated') {
+            if (metricAvgEl) metricAvgEl.textContent = 'R$ 45,00';
+            if (metricMaxEl) metricMaxEl.textContent = 'R$ 250,00';
+            if (metricCountEl) metricCountEl.textContent = '18';
+            if (anchoringStateBadge) {
+              anchoringStateBadge.className = 'status-pill status-pill--warn';
+              anchoringStateBadge.innerHTML = '<span class="status-dot" aria-hidden="true"></span>Simulação visual do protótipo — exemplo ilustrativo de formatação (não representa dados reais)';
+            }
+          } else {
+            if (metricAvgEl) metricAvgEl.textContent = 'R$ 0,00';
+            if (metricMaxEl) metricMaxEl.textContent = 'R$ 0,00';
+            if (metricCountEl) metricCountEl.textContent = '0';
+            if (anchoringStateBadge) {
+              anchoringStateBadge.className = 'status-pill';
+              anchoringStateBadge.textContent = 'Ainda sem registros — seja o primeiro apoiador';
+            }
+          }
+        }
+
+        anchoringBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            setAnchoringMode(btn.getAttribute('data-anchoring-mode') || 'initial');
+          });
+        });
+
+        var amountPills = Array.prototype.slice.call(document.querySelectorAll('[data-support-amount]'));
+        var customAmountContainer = document.getElementById('custom-amount-container');
+        var customBrlInput = document.getElementById('custom-brl-input');
+        var supportAmountErr = document.getElementById('support-amount-err');
+        var optInCheckbox = document.getElementById('optin-public-name');
+        var recognitionBadge = document.getElementById('recognition-status-badge');
+        var publicNameFields = document.getElementById('public-name-fields');
+        var supporterNameInput = document.getElementById('supporter-public-name');
+        var creditPreviewEl = document.getElementById('supporter-credit-preview');
+        var prepareSupportBtn = document.getElementById('prepare-support-btn');
+        var supportConfirmationBox = document.getElementById('support-confirmation-box');
+
+        var selectedAmountOption = '50';
+
+        function formatBRL(num) {
+          return 'R$ ' + num.toFixed(2).replace('.', ',');
+        }
+
+        function parseCustomBRL(raw) {
+          if (!raw) return NaN;
+          var cleaned = String(raw).trim().replace(/\s+/g, '');
+          if (cleaned.indexOf(',') !== -1 && cleaned.indexOf('.') !== -1) {
+            cleaned = cleaned.replace(/\./g, '').replace(',', '.');
+          } else {
+            cleaned = cleaned.replace(',', '.');
+          }
+          if (!/^\d+(\.\d{1,2})?$/.test(cleaned)) return NaN;
+          return parseFloat(cleaned);
+        }
+
+        amountPills.forEach(function (pill) {
+          pill.addEventListener('click', function () {
+            selectedAmountOption = pill.getAttribute('data-support-amount') || '50';
+            amountPills.forEach(function (p) {
+              p.setAttribute('aria-pressed', p === pill ? 'true' : 'false');
+            });
+            if (supportAmountErr) supportAmountErr.hidden = true;
+            if (supportConfirmationBox) supportConfirmationBox.hidden = true;
+
+            if (selectedAmountOption === 'custom') {
+              if (customAmountContainer) customAmountContainer.hidden = false;
+              if (customBrlInput) customBrlInput.focus();
+            } else {
+              if (customAmountContainer) customAmountContainer.hidden = true;
+            }
+          });
+        });
+
+        if (customBrlInput) {
+          customBrlInput.addEventListener('input', function () {
+            if (supportAmountErr) supportAmountErr.hidden = true;
+          });
+        }
+
+        function updateRecognitionPreview() {
+          var isOptedIn = optInCheckbox && optInCheckbox.checked;
+          if (!isOptedIn) {
+            if (recognitionBadge) {
+              recognitionBadge.className = 'status-pill';
+              recognitionBadge.textContent = 'Reconhecimento: Anônimo por padrão';
+            }
+            if (publicNameFields) publicNameFields.hidden = true;
+          } else {
+            if (recognitionBadge) {
+              recognitionBadge.className = 'status-pill status-pill--accent';
+              recognitionBadge.textContent = 'Reconhecimento: Exibição pública autorizada (Opt-In)';
+            }
+            if (publicNameFields) publicNameFields.hidden = false;
+            var typedName = supporterNameInput ? supporterNameInput.value.trim() : '';
+            if (creditPreviewEl) {
+              if (typedName.length > 0) {
+                creditPreviewEl.innerHTML = 'Prévia na lista pública de apoiadores: <strong>' + escapeHtml(typedName) + '</strong>';
+              } else {
+                creditPreviewEl.innerHTML = 'Prévia na lista pública: <strong>Apoiador(a) verificado(a) sem nome informado</strong> (preencha o campo acima para exibir seu nome)';
+              }
+            }
+          }
+          if (supportConfirmationBox) supportConfirmationBox.hidden = true;
+        }
+
+        if (optInCheckbox) {
+          optInCheckbox.checked = false;
+          optInCheckbox.addEventListener('change', updateRecognitionPreview);
+        }
+
+        if (supporterNameInput) {
+          supporterNameInput.addEventListener('input', updateRecognitionPreview);
+        }
+
+        if (prepareSupportBtn) {
+          prepareSupportBtn.addEventListener('click', function () {
+            var amountNum = 0;
+            if (selectedAmountOption === 'custom') {
+              amountNum = parseCustomBRL(customBrlInput ? customBrlInput.value : '');
+            } else {
+              amountNum = parseFloat(selectedAmountOption);
+            }
+
+            if (isNaN(amountNum) || amountNum <= 0) {
+              if (supportAmountErr) supportAmountErr.hidden = false;
+              if (supportConfirmationBox) supportConfirmationBox.hidden = true;
+              if (customBrlInput) customBrlInput.focus();
+              return;
+            }
+
+            if (supportAmountErr) supportAmountErr.hidden = true;
+
+            var isOptedIn = optInCheckbox && optInCheckbox.checked;
+            var typedName = supporterNameInput ? supporterNameInput.value.trim() : '';
+            var recognitionSummary = 'Anônimo por padrão (nenhum nome será exibido publicamente)';
+            if (isOptedIn) {
+              recognitionSummary = typedName
+                ? 'Exibição pública autorizada como "' + escapeHtml(typedName) + '"'
+                : 'Opt-in marcado, porém sem nome preenchido (permanecerá sem identificação nominal)';
+            }
+
+            if (supportConfirmationBox) {
+              supportConfirmationBox.innerHTML =
+                '<strong>Configuração de apoio voluntário pronta</strong>' +
+                '<div>Valor selecionado: <strong>' + formatBRL(amountNum) + '</strong> (apoio voluntário, sem vínculo com acesso às ferramentas)</div>' +
+                '<div>Privacidade escolhida: <strong>' + recognitionSummary + '</strong></div>' +
+                '<div style="font-size: 0.8rem; opacity: 0.92; margin-top: 2px;">Nota do protótipo: Na publicação estática em produção, esta confirmação apresenta a instrução institucional oficial de apoio direto, sem gateways invasivos e sem rastreadores.</div>';
+              supportConfirmationBox.hidden = false;
+            }
+          });
+        }
+
+        /* =========================================================
+           7. ACCESSIBLE ROUTE & VOTING FEEDBACK MODAL
+           ========================================================= */
+        var modalBackdrop = document.getElementById('route-feedback-modal');
+        var modalTitleEl = document.getElementById('modal-title');
+        var modalBadgeEl = document.getElementById('modal-badge');
+        var modalDescEl = document.getElementById('modal-description');
+        var modalRouteEl = document.getElementById('modal-route-display');
+        var modalNoteEl = document.getElementById('modal-note');
+        var modalCopyBtn = document.getElementById('modal-copy-btn');
+        var modalCloseBtn = document.getElementById('modal-close-btn');
+
+        var activeModalCopyText = '';
+        var lastFocusedElement = null;
+
+        var ROUTE_CONFIGS = {
+          'open-tool-1': {
+            title: 'Abrir Ferramenta #1 — QR Code Estático Permanente',
+            badge: 'Unidade Aprovada #1',
+            description: 'Esta ação navega diretamente para a aplicação independente do Gerador Permanente de QR Code Estático (Sem PIX), publicada como unidade estática separada para manter carregamento instantâneo e funcionamento 100% offline.',
+            routeText: './qr-estatico-permanente/',
+            copyValue: './qr-estatico-permanente/',
+            copyButtonLabel: 'Copiar rota relativa',
+            note: 'Zero login · Zero redirecionamento · Exportação vetorial SVG, PNG e PDF.'
+          },
+          'github-tool-1': {
+            title: 'Código-Fonte Aberto (Licença MIT)',
+            badge: 'Repositório Público',
+            description: 'Todo o código das ferramentas públicas da A Máquina Mente é aberto, auditável e livre de dependências ocultas, permitindo uso local permanente e inspeção técnica independente.',
+            routeText: 'github.com/amaquinamente/hub-solucoes-abertas (rota vinculada na publicação)',
+            copyValue: 'A Máquina Mente — Projeto #1: Gerador Permanente de QR Code Estático (MIT)',
+            copyButtonLabel: 'Copiar referência do projeto',
+            note: 'Licença MIT: uso comercial e pessoal livre, sem travas proprietárias.'
+          },
+          'video-tool-1': {
+            title: 'Vídeo de Demonstração e Votação no Canal',
+            badge: 'Canal A Máquina Mente',
+            description: 'O vídeo oficial do Projeto #1 mostra o uso prático para pequenos negócios, explica por que códigos estáticos nunca expiram após impressos e concentra nos comentários a votação aberta para os próximos lançamentos.',
+            routeText: 'Canal YouTube: A Máquina Mente · Vídeo Projeto #1',
+            copyValue: 'Quero votar na próxima ferramenta aberta da A Máquina Mente!',
+            copyButtonLabel: 'Copiar lembrete de voto',
+            note: 'Deixe seu voto nos comentários do vídeo para priorizar os itens #2 a #10.'
+          },
+          'youtube-voting': {
+            title: 'Como Votar pela Fila Pública no YouTube',
+            badge: 'Votação Coletiva',
+            description: 'Para ajudar a definir qual ferramenta gratuita sobe na fila de produção, comente nos vídeos do canal informando o número do projeto (#2 a #10) e o impacto prático no seu trabalho.',
+            routeText: 'Modelo sugerido: "Voto no #2 (Corretor de Planilhas Quebradas no Excel) — enfrento esse problema toda semana."',
+            copyValue: 'Voto no #2 (Corretor de Planilhas Quebradas no Excel) — enfrento esse problema toda semana.',
+            copyButtonLabel: 'Copiar modelo de comentário',
+            note: 'Dores coletivas recorrentes entram na fila aberta; fluxos exclusivos de uma empresa vão para Serviços Sob Medida.'
+          },
+          'telegram-community': {
+            title: 'Comunidade Aberta no Telegram',
+            badge: 'Telegram Oficial',
+            description: 'Canal público para receber avisos de novos lançamentos abertos, votar nas enquetes de desempate da Agenda Pública e encaminhar resumos da Triagem Sob Medida.',
+            routeText: 'Comunidade Oficial Telegram — A Máquina Mente (rota conectada na implantação)',
+            copyValue: 'Comunidade Aberta A Máquina Mente — Telegram',
+            copyButtonLabel: 'Copiar identificação do canal',
+            note: 'Acesso livre, sem robôs não oficiais e sem spam.'
+          },
+          'sponsorship-inquiry': {
+            title: 'Diretrizes para Patrocínios e Divulgação Alinhada',
+            badge: 'Parcerias Comerciais',
+            description: 'Aceitamos consultas de empresas cujos produtos ou serviços respeitem o consumidor brasileiro, não utilizem práticas enganosas e agreguem valor técnico real a profissionais e pequenos negócios.',
+            routeText: 'Assunto para contato comercial: [Patrocínio Alinhado] Nome da Empresa + Produto + Público-alvo',
+            copyValue: '[Patrocínio Alinhado] Empresa: | Produto/Serviço: | Como ajuda profissionais no Brasil:',
+            copyButtonLabel: 'Copiar roteiro de consulta',
+            note: 'Independência editorial absoluta: ferramentas abertas nunca recebem bloqueios pagos nem telemetria comercial.'
+          }
+        };
+
+        function openModalWithConfig(cfg, triggerEl) {
+          if (!modalBackdrop || !cfg) return;
+          lastFocusedElement = triggerEl || document.activeElement;
+          if (modalTitleEl) modalTitleEl.textContent = cfg.title;
+          if (modalBadgeEl) modalBadgeEl.textContent = cfg.badge;
+          if (modalDescEl) modalDescEl.textContent = cfg.description;
+          if (modalRouteEl) modalRouteEl.textContent = cfg.routeText;
+          if (modalNoteEl) modalNoteEl.textContent = cfg.note || '';
+          activeModalCopyText = cfg.copyValue || cfg.routeText || '';
+          if (modalCopyBtn) {
+            modalCopyBtn.textContent = cfg.copyButtonLabel || 'Copiar referência';
+            modalCopyBtn.setAttribute('data-default-label', cfg.copyButtonLabel || 'Copiar referência');
+          }
+          modalBackdrop.hidden = false;
+          if (modalCloseBtn) modalCloseBtn.focus();
+        }
+
+        function closeModal() {
+          if (!modalBackdrop || modalBackdrop.hidden) return;
+          modalBackdrop.hidden = true;
+          if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+            lastFocusedElement.focus();
+          }
+        }
+
+        document.addEventListener('click', function (e) {
+          var routeTrigger = e.target.closest('[data-route-modal]');
+          if (routeTrigger) {
+            var key = routeTrigger.getAttribute('data-route-modal');
+            if (ROUTE_CONFIGS[key]) {
+              openModalWithConfig(ROUTE_CONFIGS[key], routeTrigger);
+            }
+            return;
+          }
+
+          var voteTrigger = e.target.closest('[data-vote-project]');
+          if (voteTrigger) {
+            var projId = parseInt(voteTrigger.getAttribute('data-vote-project'), 10);
+            var proj = null;
+            for (var i = 0; i < ROADMAP_PROJECTS.length; i++) {
+              if (ROADMAP_PROJECTS[i].id === projId) {
+                proj = ROADMAP_PROJECTS[i];
+                break;
+              }
+            }
+            if (proj) {
+              var voteSnippet = 'Meu voto para a fila aberta: ' + proj.code + ' — ' + proj.title;
+              openModalWithConfig({
+                title: 'Votar na Prioridade ' + proj.code,
+                badge: proj.waveLabel,
+                description: 'Copie a linha abaixo para registrar seu voto nos comentários do vídeo mais recente no YouTube ou nas enquetes da comunidade aberta no Telegram.',
+                routeText: voteSnippet,
+                copyValue: voteSnippet,
+                copyButtonLabel: 'Copiar meu voto (' + proj.code + ')',
+                note: 'Quanto mais relatos reais de uso cotidiano um problema recebe, mais rápido ele sobe na fila gratuita.'
+              }, voteTrigger);
+            }
+          }
+        });
+
+        if (modalCloseBtn) {
+          modalCloseBtn.addEventListener('click', closeModal);
+        }
+
+        if (modalBackdrop) {
+          modalBackdrop.addEventListener('click', function (e) {
+            if (e.target === modalBackdrop) {
+              closeModal();
+            }
+          });
+        }
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && modalBackdrop && !modalBackdrop.hidden) {
+            closeModal();
+          }
+        });
+
+        if (modalCopyBtn) {
+          modalCopyBtn.addEventListener('click', function () {
+            if (!activeModalCopyText) return;
+            var defaultLabel = modalCopyBtn.getAttribute('data-default-label') || 'Copiar referência';
+            copyTextSafe(activeModalCopyText, function (ok) {
+              modalCopyBtn.textContent = ok ? 'Copiado ✓' : 'Copie manualmente acima';
+              window.setTimeout(function () {
+                modalCopyBtn.textContent = defaultLabel;
+              }, 2200);
+            });
+          });
+        }
+
+        /* =========================================================
+           8. ACTIVE SECTION NAVIGATION HIGHLIGHT
+           ========================================================= */
+        var navLinks = Array.prototype.slice.call(document.querySelectorAll('[data-nav-link]'));
+        var sectionIds = ['ferramentas', 'agenda-publica', 'servicos-sob-medida', 'apoiar'];
+
+        function setActiveNav(id) {
+          navLinks.forEach(function (link) {
+            var isMatch = link.getAttribute('data-nav-link') === id;
+            if (isMatch) {
+              link.setAttribute('aria-current', 'true');
+            } else {
+              link.removeAttribute('aria-current');
+            }
+          });
+        }
+
+        navLinks.forEach(function (link) {
+          link.addEventListener('click', function () {
+            var targetId = link.getAttribute('data-nav-link');
+            if (targetId) setActiveNav(targetId);
+          });
+        });
+
+        if ('IntersectionObserver' in window) {
+          var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting && entry.target && entry.target.id) {
+                setActiveNav(entry.target.id);
+              }
+            });
+          }, {
+            rootMargin: '-22% 0px -60% 0px',
+            threshold: 0.05
+          });
+
+          sectionIds.forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) observer.observe(el);
+          });
+        }
+      } catch (initErr) {
+        reportRuntimeError(initErr && initErr.message ? initErr.message : String(initErr));
+      }
+    })();
+  </script>
+</body>
+</html>
