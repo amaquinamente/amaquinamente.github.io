@@ -5,6 +5,7 @@ import http from "node:http";
 import os from "node:os";
 import path from "node:path";
 import { chromium } from "playwright-core";
+import { SITE_CONFIG } from "../../src/data/hub_data.js";
 
 const REPO_ROOT = path.resolve(import.meta.dirname, "../..");
 const DIST_DIR = path.join(REPO_ROOT, "dist");
@@ -65,6 +66,19 @@ function collectFiles(dir, current = dir) {
 	return out;
 }
 
+function buildAllowedUrls() {
+	const allowed = new Set([
+		"https://www.w3.org/2000/svg",
+		"http://www.w3.org/2000/svg",
+	]);
+	for (const value of Object.values(SITE_CONFIG.externalUrls)) {
+		if (typeof value === "string" && /^https?:\/\//.test(value)) {
+			allowed.add(value);
+		}
+	}
+	return allowed;
+}
+
 function auditDistHygiene() {
 	assert.ok(fs.existsSync(DIST_DIR), "dist/ directory missing");
 	const indexHtml = fs.readFileSync(path.join(DIST_DIR, "index.html"), "utf8");
@@ -72,10 +86,22 @@ function auditDistHygiene() {
 	assert.ok(!indexHtml.includes("'unsafe-inline'"));
 	assert.match(indexHtml, /<link rel="icon"/);
 	assert.match(indexHtml, /<link rel="manifest"/);
+	assert.ok(!indexHtml.includes("data-anchoring-mode"));
 
 	const swText = fs.readFileSync(path.join(DIST_DIR, "sw.js"), "utf8");
 	assert.match(swText, /CACHE_PREFIX = "amm-hub-"/);
 	assert.match(swText, /isHubScopedNavigation/);
+	assert.match(swText, /getPrecachePathnames/);
+
+	const allowedUrls = buildAllowedUrls();
+	const urlPattern = /https?:\/\/[^\s"'`<>)]+/g;
+	const bannedCopy = [
+		"Nota do protótipo",
+		"rota vinculada na publicação",
+		"rota conectada na implantação",
+		"No ambiente oficial publicado",
+		"calibrado para notebooks comuns de escritório sem travar",
+	];
 
 	for (const file of collectFiles(DIST_DIR)) {
 		const ext = path.extname(file);
@@ -84,9 +110,20 @@ function auditDistHygiene() {
 		const text = fs.readFileSync(file, "utf8");
 		const rel = path.relative(DIST_DIR, file);
 		assert.ok(!/\/home\//.test(text), `dist/${rel} leaks /home/ path`);
+		assert.ok(!/\$HOME\b/.test(text), `dist/${rel} leaks $HOME`);
 		assert.ok(!/GPL\s*-\s*3\.0/i.test(text), `dist/${rel} leaks GPL-3.0`);
 		assert.ok(!text.includes("amaquinamente/hub-solucoes-abertas"));
-		assert.ok(!/https?:\/\/(?!www\.w3\.org\/2000\/svg)/.test(text));
+		assert.ok(!/\bzebra\b/i.test(text), `dist/${rel} leaks trademark zebra`);
+		for (const phrase of bannedCopy) {
+			assert.ok(!text.includes(phrase), `dist/${rel} leaks copy: ${phrase}`);
+		}
+		for (const rawUrl of text.match(urlPattern) || []) {
+			const cleaned = rawUrl.replace(/[.,;:]+$/, "");
+			assert.ok(
+				allowedUrls.has(cleaned),
+				`dist/${rel} contains unapproved URL: ${cleaned}`,
+			);
+		}
 		for (const brand of COMPETITOR_DENYLIST) {
 			assert.ok(!text.toLowerCase().includes(brand.toLowerCase()), brand);
 		}
@@ -99,6 +136,7 @@ function auditDistHygiene() {
 }
 
 function startStaticServer() {
+	const siblingHits = { js: 0, css: 0 };
 	const server = http.createServer((req, res) => {
 		const pathname = decodeURIComponent(
 			new URL(req.url || "/", "http://127.0.0.1").pathname,
@@ -109,11 +147,37 @@ function startStaticServer() {
 			return;
 		}
 		if (
+			/^(\/a-maquina-mente-hub)?\/qr-estatico-permanente\/assets\/sibling\.js$/.test(
+				pathname,
+			)
+		) {
+			siblingHits.js += 1;
+			res.writeHead(200, {
+				"Content-Type": "application/javascript; charset=utf-8",
+				"Cache-Control": "no-store",
+			});
+			res.end("window.__siblingJsLoaded = true;\n");
+			return;
+		}
+		if (
+			/^(\/a-maquina-mente-hub)?\/qr-estatico-permanente\/assets\/sibling\.css$/.test(
+				pathname,
+			)
+		) {
+			siblingHits.css += 1;
+			res.writeHead(200, {
+				"Content-Type": "text/css; charset=utf-8",
+				"Cache-Control": "no-store",
+			});
+			res.end("body { color: rgb(17, 94, 54); }\n");
+			return;
+		}
+		if (
 			/^(\/a-maquina-mente-hub)?\/qr-estatico-permanente\/?$/.test(pathname)
 		) {
 			res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
 			res.end(
-				"<!DOCTYPE html><html lang='pt-BR'><head><link rel='icon' href='data:,'></head><body><h1>QR_TOOL</h1></body></html>",
+				"<!DOCTYPE html><html lang='pt-BR'><head><link rel='icon' href='data:,'><link rel='stylesheet' href='./assets/sibling.css'></head><body><h1>QR_TOOL</h1><script src='./assets/sibling.js'></script></body></html>",
 			);
 			return;
 		}
@@ -145,7 +209,11 @@ function startStaticServer() {
 	});
 	return new Promise((resolve) => {
 		server.listen(0, "127.0.0.1", () => {
-			resolve({ server, origin: `http://127.0.0.1:${server.address().port}` });
+			resolve({
+				server,
+				origin: `http://127.0.0.1:${server.address().port}`,
+				siblingHits,
+			});
 		});
 	});
 }
@@ -231,19 +299,51 @@ async function assertCatalogAndRoadmap(page) {
 
 	await page.click('[data-vote-project="2"]');
 	assert.match(await page.textContent("#modal-route-display"), /#2/);
+	assert.equal(await page.isHidden("#modal-action-link"), true);
 	await page.keyboard.press("Escape");
 
-	await page.click('[data-route-modal="open-tool-1"]');
 	assert.equal(
-		await page.textContent("#modal-route-display"),
+		await page.getAttribute("#open-tool-1-link", "href"),
 		"../qr-estatico-permanente/",
+	);
+	assert.equal(
+		await page.getAttribute("#github-tool-1-link", "href"),
+		"https://github.com/amaquinamente/qr-estatico-permanente",
+	);
+	assert.equal(
+		await page.getAttribute("#github-tool-1-link", "target"),
+		"_blank",
+	);
+	assert.equal(
+		await page.getAttribute("#github-tool-1-link", "rel"),
+		"noopener noreferrer",
+	);
+
+	await page.click('[data-route-modal="video-tool-1"]');
+	assert.match(await page.textContent("#modal-description"), /em produção/);
+	assert.equal(await page.isVisible("#modal-action-link"), true);
+	assert.equal(
+		await page.getAttribute("#modal-action-link", "href"),
+		"https://www.youtube.com/@amaquinamente",
+	);
+	assert.equal(
+		await page.getAttribute("#modal-action-link", "rel"),
+		"noopener noreferrer",
 	);
 	await page.click("#modal-close-btn");
 
-	await page.click('[data-route-modal="github-tool-1"]');
-	const ghCopy = await page.textContent("#modal-route-display");
-	assert.ok(!ghCopy.includes("amaquinamente/hub-solucoes-abertas"));
-	assert.match(ghCopy, /qr-estatico-permanente/);
+	await page.click('[data-route-modal="youtube-voting"]');
+	assert.equal(
+		await page.getAttribute("#modal-action-link", "href"),
+		"https://www.youtube.com/@amaquinamente",
+	);
+	await page.click("#modal-close-btn");
+
+	await page.click('[data-route-modal="telegram-community"]');
+	assert.equal(
+		await page.getAttribute("#modal-action-link", "href"),
+		"https://t.me/amaquinamente",
+	);
 	await page.click("#modal-close-btn");
 }
 
@@ -263,11 +363,23 @@ async function assertDiagnosticAndSupport(page) {
 	assert.equal(await page.evaluate(() => window.__xssDiag), undefined);
 
 	assert.equal(await page.textContent("#metric-avg"), "R$ 0,00");
+	assert.equal(await page.textContent("#metric-max"), "R$ 0,00");
 	assert.equal(await page.textContent("#metric-count"), "0");
 	assert.equal(await page.isChecked("#optin-public-name"), false);
-	await page.click('[data-anchoring-mode="populated"]');
-	assert.equal(await page.textContent("#metric-count"), "18");
-	await page.click('[data-anchoring-mode="initial"]');
+	assert.equal(await page.locator("[data-anchoring-mode]").count(), 0);
+
+	await page.click("#send-telegram-diag-btn");
+	await page.locator("#modal-action-link").waitFor({ state: "visible" });
+	assert.equal(await page.isVisible("#modal-action-link"), true);
+	assert.equal(
+		await page.getAttribute("#modal-action-link", "href"),
+		"https://t.me/amaquinamente",
+	);
+	assert.equal(
+		await page.getAttribute("#modal-action-link", "rel"),
+		"noopener noreferrer",
+	);
+	await page.click("#modal-close-btn");
 
 	await page.click('[data-support-amount="custom"]');
 	await page.fill("#custom-brl-input", "0,00");
@@ -276,13 +388,17 @@ async function assertDiagnosticAndSupport(page) {
 
 	await page.fill("#custom-brl-input", "1.234");
 	await page.click("#prepare-support-btn");
-	assert.match(
-		await page.textContent("#support-confirmation-box"),
-		/R\$ 1234,00/,
+	const confirmText = await page.textContent("#support-confirmation-box");
+	assert.match(confirmText, /R\$ 1234,00/);
+	assert.match(confirmText, /Anônimo por padrão/);
+	assert.ok(!confirmText.includes("Nota do protótipo"));
+	assert.equal(
+		await page.getAttribute("#livepix-support-link", "href"),
+		"https://livepix.gg/amaquinamente",
 	);
-	assert.match(
-		await page.textContent("#support-confirmation-box"),
-		/Anônimo por padrão/,
+	assert.equal(
+		await page.getAttribute("#livepix-support-link", "rel"),
+		"noopener noreferrer",
 	);
 
 	await page.check("#optin-public-name");
@@ -325,7 +441,7 @@ async function testFunctionalFlows(browser, origin) {
 	await ctx.close();
 }
 
-async function testOfflineServiceWorker(browser, origin) {
+async function testOfflineServiceWorker(browser, origin, siblingHits) {
 	for (const mountPath of ["/", "/a-maquina-mente-hub/"]) {
 		const ctx = await browser.newContext({
 			viewport: { width: 1280, height: 800 },
@@ -344,19 +460,45 @@ async function testOfflineServiceWorker(browser, origin) {
 			cacheNames: await caches.keys(),
 		}));
 		assert.ok(info.controller, `SW did not control ${mountPath}`);
-		assert.ok(info.cacheNames.some((n) => n.startsWith("amm-hub-")));
+		const hubCaches = info.cacheNames.filter((n) => n.startsWith("amm-hub-"));
+		assert.ok(hubCaches.length >= 1);
 
 		await ctx.setOffline(true);
 		await page.reload({ waitUntil: "domcontentloaded" });
 		assert.equal(await page.textContent(".brand-title"), "A Máquina Mente");
 		await ctx.setOffline(false);
 
-		const siblingUrl =
-			mountPath === "/"
-				? `${origin}/qr-estatico-permanente/`
-				: `${origin}/a-maquina-mente-hub/qr-estatico-permanente/`;
-		await page.goto(siblingUrl, { waitUntil: "domcontentloaded" });
+		const beforeJs = siblingHits.js;
+		const beforeCss = siblingHits.css;
+		await page.click("#open-tool-1-link");
+		await page.waitForLoadState("networkidle");
 		assert.equal(await page.textContent("h1"), "QR_TOOL");
+		assert.equal(await page.evaluate(() => window.__siblingJsLoaded), true);
+		assert.equal(siblingHits.js, beforeJs + 1);
+		assert.equal(siblingHits.css, beforeCss + 1);
+
+		await page.reload({ waitUntil: "networkidle" });
+		assert.equal(siblingHits.js, beforeJs + 2);
+		assert.equal(siblingHits.css, beforeCss + 2);
+
+		const siblingCached = await page.evaluate(async () => {
+			const hits = [];
+			for (const name of await caches.keys()) {
+				if (!name.startsWith("amm-hub-")) continue;
+				const cache = await caches.open(name);
+				for (const req of await cache.keys()) {
+					if (req.url.includes("/qr-estatico-permanente/")) {
+						hits.push({ name, url: req.url });
+					}
+				}
+			}
+			return hits;
+		});
+		assert.deepEqual(
+			siblingCached,
+			[],
+			`Hub SW cached sibling entries at ${mountPath}`,
+		);
 
 		assert.deepEqual(mon.externalRequests, []);
 		assert.deepEqual(mon.cspViolations, []);
@@ -446,6 +588,11 @@ async function testVisualParity(browser, origin) {
 			}
 			await pApp.goto(`${origin}/`, { waitUntil: "networkidle" });
 			await pProto.goto(`${origin}/__proto__/`, { waitUntil: "networkidle" });
+			// Authorized visual exception: remove prototype review toggle strictly in memory
+			// so full-page height matches without modifying the immutable prototype on disk.
+			await pProto.evaluate(() => {
+				document.querySelector(".anchoring-panel .segmented-bar")?.remove();
+			});
 
 			const overflow = await pApp.evaluate(() => ({
 				scrollWidth: document.documentElement.scrollWidth,
@@ -457,11 +604,17 @@ async function testVisualParity(browser, origin) {
 				const [sA, sB] = await Promise.all([
 					pApp.screenshot({
 						fullPage: true,
-						mask: [pApp.locator(".spec-route-chip")],
+						mask: [
+							pApp.locator(".spec-route-chip"),
+							pApp.locator('[aria-label^="Projeto #3"] .project-card-desc'),
+						],
 					}),
 					pProto.screenshot({
 						fullPage: true,
-						mask: [pProto.locator(".spec-route-chip")],
+						mask: [
+							pProto.locator(".spec-route-chip"),
+							pProto.locator('[aria-label^="Projeto #3"] .project-card-desc'),
+						],
 					}),
 				]);
 				const diff = await computeImageDiffPercent(helperPage, sA, sB);
@@ -498,14 +651,14 @@ async function run() {
 	assert.equal(protoSha, EXPECTED_PROTO_SHA256);
 	auditDistHygiene();
 
-	const { server, origin } = await startStaticServer();
+	const { server, origin, siblingHits } = await startStaticServer();
 	const browser = await chromium.launch({
 		headless: true,
 		executablePath: findChromiumExecutable(),
 	});
 	try {
 		await testFunctionalFlows(browser, origin);
-		await testOfflineServiceWorker(browser, origin);
+		await testOfflineServiceWorker(browser, origin, siblingHits);
 		const report = await testVisualParity(browser, origin);
 		console.log("E2E_VERIFICATION_PASS", JSON.stringify(report));
 	} finally {

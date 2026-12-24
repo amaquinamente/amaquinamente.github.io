@@ -40,16 +40,34 @@ const CACHE_PREFIX = ${JSON.stringify(cachePrefix)};
 const CACHE_NAME = ${JSON.stringify(cacheVersion)};
 const PRECACHE_ASSETS = ${JSON.stringify(assets, null, 2)};
 
-function isHubScopedNavigation(reqUrl, scopeUrl) {
-  const scopePath = scopeUrl.pathname.endsWith("/")
+function normalizeScopePath(scopeUrl) {
+  return scopeUrl.pathname.endsWith("/")
     ? scopeUrl.pathname
     : scopeUrl.pathname + "/";
+}
+
+function isHubScopedNavigation(reqUrl, scopeUrl) {
+  const scopePath = normalizeScopePath(scopeUrl);
   const scopeNoSlash = scopePath.slice(0, -1);
   return (
     reqUrl.pathname === scopePath ||
     reqUrl.pathname === scopePath + "index.html" ||
     (scopeNoSlash.length > 0 && reqUrl.pathname === scopeNoSlash)
   );
+}
+
+let cachedPrecacheScopeBase = null;
+let cachedPrecachePathnames = null;
+
+function getPrecachePathnames(scopeUrl) {
+  const scopeBase = new URL(normalizeScopePath(scopeUrl), scopeUrl.origin).href;
+  if (cachedPrecacheScopeBase !== scopeBase || !cachedPrecachePathnames) {
+    cachedPrecacheScopeBase = scopeBase;
+    cachedPrecachePathnames = new Set(
+      PRECACHE_ASSETS.map((rel) => new URL(rel, scopeBase).pathname)
+    );
+  }
+  return cachedPrecachePathnames;
 }
 
 self.addEventListener("install", (event) => {
@@ -95,7 +113,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (!reqUrl.pathname.startsWith(scopeUrl.pathname)) {
+  if (!getPrecachePathnames(scopeUrl).has(reqUrl.pathname)) {
     return;
   }
 

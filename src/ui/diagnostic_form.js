@@ -1,4 +1,4 @@
-import { DIAGNOSTIC_ENV_DEFAULT } from "../data/hub_data.js";
+import { DIAGNOSTIC_ENV_DEFAULT, SITE_CONFIG } from "../data/hub_data.js";
 import { compileDiagnosticSummary } from "../core/hub_logic.js";
 import { copyTextSafe, setFieldError, syncPressedGroup } from "./dom_utils.js";
 
@@ -106,17 +106,21 @@ export function initDiagnosticForm(openModalWithConfig) {
 
 	els.telegramBtn?.addEventListener("click", () => {
 		if (!lastCompiled) return;
+		const telegramUrl = SITE_CONFIG.externalUrls.telegramCommunity;
 		copyTextSafe(lastCompiled, () => {
 			openModalWithConfig(
 				{
 					title: "Encaminhar Triagem pelo Telegram",
 					badge: "Resumo Copiado",
 					description:
-						"Seu resumo estruturado já foi copiado para a área de transferência. No ambiente oficial publicado, este botão abre o atendimento de triagem da A Máquina Mente no Telegram para você colar o diagnóstico sem formulários externos nem cadastro.",
+						"Seu resumo estruturado já foi copiado para a área de transferência. Abra o canal oficial da A Máquina Mente no Telegram para colar o diagnóstico sem formulários externos nem cadastro.",
 					routeText:
-						"Destino de triagem: Canal / Triagem Oficial Telegram — A Máquina Mente",
+						telegramUrl ||
+						"Destino de triagem: Canal Oficial Telegram — A Máquina Mente",
 					copyValue: lastCompiled,
 					copyButtonLabel: "Copiar diagnóstico novamente",
+					actionUrl: telegramUrl,
+					actionLabel: "Abrir Telegram oficial",
 					note: "Nenhum dado foi enviado automaticamente a servidores terceiros.",
 				},
 				els.telegramBtn,

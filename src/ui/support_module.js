@@ -1,20 +1,13 @@
 import {
-	ANCHORING_METRICS,
+	SITE_CONFIG,
 	SUPPORT_AMOUNT_DEFAULT,
 	SUPPORT_CONFIRMATION_NOTE,
 } from "../data/hub_data.js";
-import { formatBRL, resolveSupportSummary } from "../core/hub_logic.js";
+import { resolveSupportSummary } from "../core/hub_logic.js";
 import { createEl, syncPressedGroup } from "./dom_utils.js";
 
 function collectSupportElements() {
 	return {
-		anchoringBtns: Array.from(
-			document.querySelectorAll("[data-anchoring-mode]"),
-		),
-		metricAvg: document.getElementById("metric-avg"),
-		metricMax: document.getElementById("metric-max"),
-		metricCount: document.getElementById("metric-count"),
-		anchoringBadge: document.getElementById("anchoring-state-badge"),
 		amountPills: Array.from(document.querySelectorAll("[data-support-amount]")),
 		customWrap: document.getElementById("custom-amount-container"),
 		customInput: document.getElementById("custom-brl-input"),
@@ -27,33 +20,6 @@ function collectSupportElements() {
 		prepareBtn: document.getElementById("prepare-support-btn"),
 		confirmBox: document.getElementById("support-confirmation-box"),
 	};
-}
-
-function renderAnchoringMetrics(els, mode) {
-	const cfg =
-		mode === "populated"
-			? ANCHORING_METRICS.populated
-			: ANCHORING_METRICS.initial;
-	syncPressedGroup(
-		els.anchoringBtns,
-		(btn) => btn.getAttribute("data-anchoring-mode") === mode,
-	);
-	if (els.metricAvg) els.metricAvg.textContent = formatBRL(cfg.avg);
-	if (els.metricMax) els.metricMax.textContent = formatBRL(cfg.max);
-	if (els.metricCount) els.metricCount.textContent = String(cfg.count);
-	if (!els.anchoringBadge) return;
-
-	els.anchoringBadge.className = cfg.badgeClass;
-	if (cfg.withDot) {
-		const dot = createEl("span", "status-dot");
-		dot.setAttribute("aria-hidden", "true");
-		els.anchoringBadge.replaceChildren(
-			dot,
-			document.createTextNode(cfg.badgeText),
-		);
-	} else {
-		els.anchoringBadge.textContent = cfg.badgeText;
-	}
 }
 
 function renderCreditPreview(els, typedName) {
@@ -117,22 +83,29 @@ function renderConfirmationSummary(confirmBox, result) {
 		"support-prototype-note",
 		SUPPORT_CONFIRMATION_NOTE,
 	);
-	confirmBox.replaceChildren(heading, amountRow, privacyRow, note);
+	const children = [heading, amountRow, privacyRow, note];
+	const supportUrl = SITE_CONFIG.externalUrls.voluntarySupport;
+	if (supportUrl) {
+		const actionRow = document.createElement("div");
+		const livepixLink = createEl(
+			"a",
+			"btn btn-primary btn-sm",
+			"Abrir página de apoio no LivePix",
+		);
+		livepixLink.href = supportUrl;
+		livepixLink.target = "_blank";
+		livepixLink.rel = "noopener noreferrer";
+		livepixLink.id = "livepix-support-link";
+		actionRow.appendChild(livepixLink);
+		children.push(actionRow);
+	}
+	confirmBox.replaceChildren(...children);
 	confirmBox.hidden = false;
 }
 
 export function initSupportModule() {
 	const els = collectSupportElements();
 	let selectedAmount = SUPPORT_AMOUNT_DEFAULT;
-
-	els.anchoringBtns.forEach((btn) => {
-		btn.addEventListener("click", () => {
-			renderAnchoringMetrics(
-				els,
-				btn.getAttribute("data-anchoring-mode") || "initial",
-			);
-		});
-	});
 
 	els.amountPills.forEach((pill) => {
 		pill.addEventListener("click", () => {

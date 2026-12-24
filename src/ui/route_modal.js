@@ -10,8 +10,23 @@ function collectModalElements() {
 		route: document.getElementById("modal-route-display"),
 		note: document.getElementById("modal-note"),
 		copyBtn: document.getElementById("modal-copy-btn"),
+		actionLink: document.getElementById("modal-action-link"),
 		closeBtn: document.getElementById("modal-close-btn"),
 	};
+}
+
+function syncModalActionLink(els, cfg) {
+	if (!els.actionLink) return;
+	if (cfg.actionUrl) {
+		els.actionLink.href = cfg.actionUrl;
+		els.actionLink.textContent = cfg.actionLabel || "Abrir destino oficial";
+		els.actionLink.hidden = false;
+		els.closeBtn?.classList.remove("btn-primary");
+		return;
+	}
+	els.actionLink.removeAttribute("href");
+	els.actionLink.hidden = true;
+	els.closeBtn?.classList.add("btn-primary");
 }
 
 function buildVoteModalConfig(projectId) {
@@ -49,6 +64,7 @@ export function initRouteModal() {
 			els.copyBtn.textContent = label;
 			els.copyBtn.setAttribute("data-default-label", label);
 		}
+		syncModalActionLink(els, cfg);
 		els.backdrop.hidden = false;
 		els.closeBtn?.focus();
 	};

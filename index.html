@@ -142,10 +142,10 @@
             </p>
 
             <div class="featured-actions">
-              <button
-                type="button"
+              <a
+                id="open-tool-1-link"
+                href="../qr-estatico-permanente/"
                 class="btn btn-primary"
-                data-route-modal="open-tool-1"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
@@ -153,19 +153,21 @@
                   <line x1="10" y1="14" x2="21" y2="3"></line>
                 </svg>
                 Abrir ferramenta
-              </button>
+              </a>
 
-              <button
-                type="button"
+              <a
+                id="github-tool-1-link"
+                href="https://github.com/amaquinamente/qr-estatico-permanente"
+                target="_blank"
+                rel="noopener noreferrer"
                 class="btn"
-                data-route-modal="github-tool-1"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="16 18 22 12 16 6"></polyline>
                   <polyline points="8 6 2 12 8 18"></polyline>
                 </svg>
                 Ver código no GitHub
-              </button>
+              </a>
 
               <button
                 type="button"
@@ -556,28 +558,10 @@
           </div>
 
           <div class="card-body">
-            <!-- Transparent Anchoring Metrics Bar + Explicit Prototype Review Toggle -->
+            <!-- Transparent Anchoring Metrics Bar -->
             <div class="anchoring-panel" aria-label="Métricas públicas de transparência de apoio">
               <div class="anchoring-top-bar">
                 <span class="anchoring-label">Transparência de Apoios Registrados</span>
-                <div class="segmented-bar" role="group" aria-label="Alternar estado de revisão do protótipo para métricas">
-                  <button
-                    type="button"
-                    class="segmented-btn"
-                    data-anchoring-mode="initial"
-                    aria-pressed="true"
-                  >
-                    Visualizar: Estado inicial (R$ 0)
-                  </button>
-                  <button
-                    type="button"
-                    class="segmented-btn"
-                    data-anchoring-mode="populated"
-                    aria-pressed="false"
-                  >
-                    Visualizar: Exemplo com métricas populadas
-                  </button>
-                </div>
               </div>
 
               <div class="metrics-grid">
@@ -748,6 +732,7 @@
       </div>
       <div class="modal-footer">
         <button type="button" id="modal-copy-btn" class="btn btn-subtle btn-sm">Copiar referência</button>
+        <a id="modal-action-link" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer" hidden>Abrir destino oficial</a>
         <button type="button" id="modal-close-btn" class="btn btn-primary btn-sm">Fechar</button>
       </div>
     </div>

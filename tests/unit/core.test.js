@@ -128,13 +128,34 @@ test("catalog and roadmap data preserve scope rules and honest defaults", () => 
 	assert.equal(ANCHORING_METRICS.initial.avg, 0);
 	assert.equal(ANCHORING_METRICS.initial.max, 0);
 	assert.equal(ANCHORING_METRICS.initial.count, 0);
+	assert.equal("populated" in ANCHORING_METRICS, false);
 
 	assert.equal(SITE_CONFIG.toolOneRelativePath, "../qr-estatico-permanente/");
+	assert.equal(
+		SITE_CONFIG.externalUrls.toolOneLive,
+		SITE_CONFIG.toolOneRelativePath,
+	);
 	assert.equal(
 		ROUTE_CONFIGS["open-tool-1"].routeText,
 		"../qr-estatico-permanente/",
 	);
-	assert.ok(!ROUTE_CONFIGS["github-tool-1"].routeText.includes("github.com"));
+	assert.equal(
+		ROUTE_CONFIGS["github-tool-1"].routeText,
+		"https://github.com/amaquinamente/qr-estatico-permanente",
+	);
+	assert.equal(
+		SITE_CONFIG.externalUrls.youtubeChannel,
+		"https://www.youtube.com/@amaquinamente",
+	);
+	assert.equal(
+		SITE_CONFIG.externalUrls.telegramCommunity,
+		"https://t.me/amaquinamente",
+	);
+	assert.equal(
+		SITE_CONFIG.externalUrls.voluntarySupport,
+		"https://livepix.gg/amaquinamente",
+	);
+	assert.equal(SITE_CONFIG.externalUrls.toolOneVideo, null);
 });
 
 test("normalizeText and filterCatalog handle accent-insensitive search and status tabs", () => {

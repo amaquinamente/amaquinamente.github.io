@@ -49,16 +49,16 @@ npm run test:unit
 npm run test:e2e
 ```
 
-A suíte E2E utiliza o Chromium local detectado automaticamente em `$HOME/.cache/ms-playwright/` (ou via variável `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`).
+A suíte E2E utiliza o Chromium local detectado automaticamente no cache padrão do Playwright do sistema operacional (ou via variável `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`).
 
 ## Como atualizar links, ferramentas e métricas
 
 Toda a configuração editorial fica concentrada em um único arquivo declarativo: [`src/data/hub_data.js`](./src/data/hub_data.js).
 
 - **Ferramenta `#1` e hospedagem em raiz vs. subpasta:** ajuste `SITE_CONFIG.toolOneRelativePath`. O padrão `../qr-estatico-permanente/` resolve corretamente para `/qr-estatico-permanente/` tanto quando o Hub é servido na raiz (`/`) quanto em uma subpasta de projeto (`/a-maquina-mente-hub/`).
-- **Links externos publicados (GitHub, YouTube, Telegram, apoio voluntário):** enquanto uma rota ainda não estiver publicada (`null`), o botão exibe um aviso local com texto copiável em vez de levar a um link quebrado. Quando o endereço oficial existir, atualize o respectivo bloco em `SITE_CONFIG.externalUrls` e `ROUTE_CONFIGS`.
+- **Links externos publicados (GitHub, YouTube, Telegram, apoio voluntário):** atualize os endereços oficiais em `SITE_CONFIG.externalUrls` e os textos correspondentes em `ROUTE_CONFIGS`. Caso algum link seja definido como `null`, o botão exibe um aviso local honesto com texto copiável em vez de levar a um destino quebrado.
 - **Agenda pública (`#2`–`#10`):** edite `ROADMAP_PROJECTS` para alterar onda, plataforma ou status.
-- **Métricas de apoio voluntário:** edite `ANCHORING_METRICS.initial` e `ANCHORING_METRICS.populated` (mantendo o estado padrão honesto com valores reais apurados).
+- **Métricas de apoio voluntário:** edite `ANCHORING_METRICS.initial` mantendo sempre os valores reais apurados (padrão honesto: `R$ 0,00` e `0` apoiadores).
 
 ## Estrutura do projeto
 

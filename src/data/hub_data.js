@@ -5,17 +5,19 @@
  * this file without touching HTML templates, CSS tokens, or UI bindings.
  */
 
+const TOOL_ONE_RELATIVE_PATH = "../qr-estatico-permanente/";
+
 export const SITE_CONFIG = {
 	brandName: "A Máquina Mente",
-	toolOneRelativePath: "../qr-estatico-permanente/",
+	toolOneRelativePath: TOOL_ONE_RELATIVE_PATH,
 	externalUrls: {
-		toolOneLive: null,
-		toolOneRepo: null,
+		toolOneLive: TOOL_ONE_RELATIVE_PATH,
+		toolOneRepo: "https://github.com/amaquinamente/qr-estatico-permanente",
 		toolOneVideo: null,
-		hubRepo: null,
-		youtubeChannel: null,
-		telegramCommunity: null,
-		voluntarySupport: null,
+		hubRepo: "https://github.com/amaquinamente/amaquinamente.github.io",
+		youtubeChannel: "https://www.youtube.com/@amaquinamente",
+		telegramCommunity: "https://t.me/amaquinamente",
+		voluntarySupport: "https://livepix.gg/amaquinamente",
 	},
 };
 
@@ -38,19 +40,10 @@ export const ANCHORING_METRICS = {
 		withDot: false,
 		badgeText: "Ainda sem registros — seja o primeiro apoiador",
 	},
-	populated: {
-		avg: 45,
-		max: 250,
-		count: 18,
-		badgeClass: "status-pill status-pill--warn",
-		withDot: true,
-		badgeText:
-			"Simulação visual do protótipo — exemplo ilustrativo de formatação (não representa dados reais)",
-	},
 };
 
 export const SUPPORT_CONFIRMATION_NOTE =
-	"Nota do protótipo: Na publicação estática em produção, esta confirmação apresenta a instrução institucional oficial de apoio direto, sem gateways invasivos e sem rastreadores.";
+	"O apoio voluntário via Pix é processado na página oficial da A Máquina Mente no LivePix, sem exigir conta ou expor dados pessoais.";
 
 export const FEATURED_PROJECT = {
 	id: 1,
@@ -83,7 +76,7 @@ export const ROADMAP_PROJECTS = [
 		platform: "Navegador (Offline)",
 		title: "Estúdio Offline em Lote para Fotos de Produto",
 		description:
-			"Remoção local de fundo, conversão de WebP para JPG ou PNG e redimensionamento com compressão em lote no navegador, calibrado para notebooks comuns de escritório sem travar.",
+			"Remoção local de fundo, conversão de WebP para JPG ou PNG e redimensionamento com compressão em lote no navegador, com foco em processamento leve para notebooks comuns de escritório.",
 		keywords:
 			"fotos produto imagem remover fundo webp jpg png lote redimensionamento compressao catalogo loja e-commerce notebook escritorio",
 	},
@@ -135,7 +128,7 @@ export const ROADMAP_PROJECTS = [
 		description:
 			"Ajusta folhas de envio do Mercado Livre, Shopee e Correios para impressão térmica 100×150 mm com remoção opcional da Declaração de Conteúdo, sem enviar dados de clientes.",
 		keywords:
-			"etiquetas envio 100x150 termica zebra mercado livre shopee correios declaracao conteudo marketplace e-commerce",
+			"etiquetas envio 100x150 termica etiquetadora impressora termica mercado livre shopee correios declaracao conteudo marketplace e-commerce",
 	},
 	{
 		id: 8,
@@ -193,22 +186,26 @@ export const ROUTE_CONFIGS = {
 		badge: "Repositório Público",
 		description:
 			"Todo o código das ferramentas públicas da A Máquina Mente é aberto, auditável e livre de dependências ocultas, permitindo uso local permanente e inspeção técnica independente.",
-		routeText:
-			"Repositório público do projeto qr-estatico-permanente (rota vinculada na publicação)",
-		copyValue:
-			"A Máquina Mente — Projeto #1: Gerador Permanente de QR Code Estático (MIT)",
-		copyButtonLabel: "Copiar referência do projeto",
+		routeText: SITE_CONFIG.externalUrls.toolOneRepo,
+		copyValue: SITE_CONFIG.externalUrls.toolOneRepo,
+		copyButtonLabel: "Copiar endereço do repositório",
+		actionUrl: SITE_CONFIG.externalUrls.toolOneRepo,
+		actionLabel: "Abrir repositório no GitHub",
 		note: "Licença MIT: uso comercial e pessoal livre, sem travas proprietárias.",
 	},
 	"video-tool-1": {
 		title: "Vídeo de Demonstração e Votação no Canal",
-		badge: "Canal A Máquina Mente",
+		badge: "Em produção",
 		description:
-			"O vídeo oficial do Projeto #1 mostra o uso prático para pequenos negócios, explica por que códigos estáticos nunca expiram após impressos e concentra nos comentários a votação aberta para os próximos lançamentos.",
-		routeText: "Canal YouTube: A Máquina Mente · Vídeo Projeto #1",
+			"O vídeo oficial do Episódio #1 ainda está em produção. Acompanhe o canal oficial da A Máquina Mente no YouTube para assistir ao lançamento e votar nos próximos itens da fila aberta.",
+		routeText: SITE_CONFIG.externalUrls.youtubeChannel,
 		copyValue: "Quero votar na próxima ferramenta aberta da A Máquina Mente!",
 		copyButtonLabel: "Copiar lembrete de voto",
-		note: "Deixe seu voto nos comentários do vídeo para priorizar os itens #2 a #10.",
+		actionUrl:
+			SITE_CONFIG.externalUrls.toolOneVideo ||
+			SITE_CONFIG.externalUrls.youtubeChannel,
+		actionLabel: "Abrir canal no YouTube",
+		note: "Assim que o Episódio #1 for publicado, o link direto substituirá o atalho do canal.",
 	},
 	"youtube-voting": {
 		title: "Como Votar pela Fila Pública no YouTube",
@@ -220,6 +217,8 @@ export const ROUTE_CONFIGS = {
 		copyValue:
 			"Voto no #2 (Corretor de Planilhas Quebradas no Excel) — enfrento esse problema toda semana.",
 		copyButtonLabel: "Copiar modelo de comentário",
+		actionUrl: SITE_CONFIG.externalUrls.youtubeChannel,
+		actionLabel: "Abrir canal no YouTube",
 		note: "Dores coletivas recorrentes entram na fila aberta; fluxos exclusivos de uma empresa vão para Serviços Sob Medida.",
 	},
 	"telegram-community": {
@@ -227,10 +226,11 @@ export const ROUTE_CONFIGS = {
 		badge: "Telegram Oficial",
 		description:
 			"Canal público para receber avisos de novos lançamentos abertos, votar nas enquetes de desempate da Agenda Pública e encaminhar resumos da Triagem Sob Medida.",
-		routeText:
-			"Comunidade Oficial Telegram — A Máquina Mente (rota conectada na implantação)",
-		copyValue: "Comunidade Aberta A Máquina Mente — Telegram",
-		copyButtonLabel: "Copiar identificação do canal",
+		routeText: SITE_CONFIG.externalUrls.telegramCommunity,
+		copyValue: SITE_CONFIG.externalUrls.telegramCommunity,
+		copyButtonLabel: "Copiar endereço do canal",
+		actionUrl: SITE_CONFIG.externalUrls.telegramCommunity,
+		actionLabel: "Abrir comunidade no Telegram",
 		note: "Acesso livre, sem robôs não oficiais e sem spam.",
 	},
 	"sponsorship-inquiry": {
