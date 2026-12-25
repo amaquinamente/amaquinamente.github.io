@@ -4,8 +4,8 @@ Portal público estático, gratuito e de código aberto do projeto **A Máquina 
 
 O Hub reúne em um único endereço leve e compatível com uso offline:
 
-- **Catálogo de soluções abertas:** acesso rápido às ferramentas gratuitas sob licença MIT (iniciando pela unidade `#1`, o gerador permanente de QR Code estático `qr-estatico-permanente`).
-- **Agenda pública de produção:** mapa transparente dos próximos projetos (`#2` a `#10`), organizados entre onda de lançamento e backlog inicial, com modelo de voto pronto para copiar e enviar nos comentários do YouTube ou no Telegram.
+- **Catálogo de soluções abertas:** acesso rápido às ferramentas gratuitas sob licença MIT (iniciando pelas unidades `#1` `qr-estatico-permanente` e `#2` `corretor-planilha-excel`).
+- **Agenda pública de produção:** mapa transparente dos próximos projetos (`#3` a `#10`), organizados entre onda de lançamento e backlog inicial, com modelo de voto pronto para copiar e enviar nos comentários do YouTube ou no Telegram.
 - **Triagem consultiva para serviços sob medida:** estruturador de diagnóstico executado 100% no navegador do visitante, sem envio automático para servidores externos, acompanhado das proteções de contrato em escopo fechado.
 - **Apoio voluntário transparente:** métricas exibidas de forma honesta (`R$ 0,00` e `0` apoiadores no estado inicial), validação de valores em reais e reconhecimento **anônimo por padrão** (nenhum nome é exibido sem autorização expressa).
 
@@ -14,7 +14,7 @@ O Hub reúne em um único endereço leve e compatível com uso offline:
 - **Zero dependências de execução (`dependencies: {}`):** apenas HTML, CSS e JavaScript nativos, compilados estaticamente com [Vite](https://vite.dev/) (`devDependencies`).
 - **Sem contas, sem paywall e sem cookies de rastreamento:** na versão `0.0.1` o Hub não inclui scripts de análise nem envia formulários para terceiros. Qualquer coleta agregada futura sem cookies ou acompanhamento por métricas externas dependerá de aprovação explícita.
 - **Política de segurança estrita (CSP):** sem `'unsafe-inline'`, sem `innerHTML` e sem carregamento de fontes ou bibliotecas externas em tempo de execução.
-- **PWA offline seguro para subpastas:** usa `base: "./"`, manifesto local e `Service Worker` gerado no build (`sw.js`) com prefixo próprio (`amm-hub-`). O fallback offline de navegação atua exclusivamente dentro do escopo do próprio Hub, evitando interferência com ferramentas irmãs hospedadas no mesmo domínio (como `../qr-estatico-permanente/`).
+- **PWA offline seguro para subpastas:** usa `base: "./"`, manifesto local e `Service Worker` gerado no build (`sw.js`) com prefixo próprio (`amm-hub-`). O fallback offline de navegação atua exclusivamente dentro do escopo do próprio Hub, evitando interferência com ferramentas irmãs hospedadas no mesmo domínio (como `../qr-estatico-permanente/` e `../corretor-planilha-excel/`).
 
 ## Como executar localmente
 
@@ -55,9 +55,9 @@ A suíte E2E utiliza o Chromium local detectado automaticamente no cache padrão
 
 Toda a configuração editorial fica concentrada em um único arquivo declarativo: [`src/data/hub_data.js`](./src/data/hub_data.js).
 
-- **Ferramenta `#1` e hospedagem em raiz vs. subpasta:** ajuste `SITE_CONFIG.toolOneRelativePath`. O padrão `../qr-estatico-permanente/` resolve corretamente para `/qr-estatico-permanente/` tanto quando o Hub é servido na raiz (`/`) quanto em uma subpasta de projeto (`/a-maquina-mente-hub/`).
+- **Ferramentas publicadas (`#1`, `#2`, ...) e hospedagem em raiz vs. subpasta:** ajuste `SITE_CONFIG.toolOneRelativePath`, `SITE_CONFIG.toolTwoRelativePath` e `AVAILABLE_PROJECTS`. Os padrões `../qr-estatico-permanente/` e `../corretor-planilha-excel/` resolvem corretamente tanto quando o Hub é servido na raiz (`/`) quanto em uma subpasta de projeto (`/a-maquina-mente-hub/`).
 - **Links externos publicados (GitHub, YouTube, Telegram, apoio voluntário):** atualize os endereços oficiais em `SITE_CONFIG.externalUrls` e os textos correspondentes em `ROUTE_CONFIGS`. Caso algum link seja definido como `null`, o botão exibe um aviso local honesto com texto copiável em vez de levar a um destino quebrado.
-- **Agenda pública (`#2`–`#10`):** edite `ROADMAP_PROJECTS` para alterar onda, plataforma ou status.
+- **Agenda pública (`#3`–`#10`):** edite `ROADMAP_PROJECTS` para alterar onda, plataforma ou status.
 - **Métricas de apoio voluntário:** edite `ANCHORING_METRICS.initial` mantendo sempre os valores reais apurados (padrão honesto: `R$ 0,00` e `0` apoiadores).
 
 ## Estrutura do projeto

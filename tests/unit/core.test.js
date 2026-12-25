@@ -5,7 +5,7 @@ import path from "node:path";
 import test from "node:test";
 import {
 	ANCHORING_METRICS,
-	FEATURED_PROJECT,
+	AVAILABLE_PROJECTS,
 	ROADMAP_PROJECTS,
 	ROUTE_CONFIGS,
 	SITE_CONFIG,
@@ -118,12 +118,19 @@ test("source files avoid innerHTML sinks, inline styles, and unverified strings"
 });
 
 test("catalog and roadmap data preserve scope rules and honest defaults", () => {
-	assert.equal(FEATURED_PROJECT.id, 1);
-	assert.equal(ROADMAP_PROJECTS.length, 9);
-	const projectTwo = ROADMAP_PROJECTS.find((p) => p.id === 2);
+	assert.deepEqual(
+		AVAILABLE_PROJECTS.map((p) => p.id),
+		[1, 2],
+	);
+	assert.equal(ROADMAP_PROJECTS.length, 8);
+	assert.equal(
+		ROADMAP_PROJECTS.find((p) => p.id === 2),
+		undefined,
+	);
+	const projectTwo = AVAILABLE_PROJECTS.find((p) => p.id === 2);
 	assert.ok(projectTwo);
 	assert.ok(!/\bcsv\b/i.test(projectTwo.title));
-	assert.ok(!/\bcsv\b/i.test(projectTwo.description));
+	assert.ok(!/\bcsv\b/i.test(projectTwo.summary));
 
 	assert.equal(ANCHORING_METRICS.initial.avg, 0);
 	assert.equal(ANCHORING_METRICS.initial.max, 0);
@@ -131,9 +138,18 @@ test("catalog and roadmap data preserve scope rules and honest defaults", () => 
 	assert.equal("populated" in ANCHORING_METRICS, false);
 
 	assert.equal(SITE_CONFIG.toolOneRelativePath, "../qr-estatico-permanente/");
+	assert.equal(SITE_CONFIG.toolTwoRelativePath, "../corretor-planilha-excel/");
 	assert.equal(
 		SITE_CONFIG.externalUrls.toolOneLive,
 		SITE_CONFIG.toolOneRelativePath,
+	);
+	assert.equal(
+		SITE_CONFIG.externalUrls.toolTwoLive,
+		SITE_CONFIG.toolTwoRelativePath,
+	);
+	assert.equal(
+		SITE_CONFIG.externalUrls.toolTwoRepo,
+		"https://github.com/amaquinamente/corretor-planilha-excel",
 	);
 	assert.equal(
 		ROUTE_CONFIGS["open-tool-1"].routeText,
@@ -143,6 +159,12 @@ test("catalog and roadmap data preserve scope rules and honest defaults", () => 
 		ROUTE_CONFIGS["github-tool-1"].routeText,
 		"https://github.com/amaquinamente/qr-estatico-permanente",
 	);
+	assert.equal(
+		ROUTE_CONFIGS["video-tool-2"].actionUrl,
+		"https://www.youtube.com/@amaquinamente",
+	);
+	assert.match(ROUTE_CONFIGS["youtube-voting"].description, /#3 a #10/);
+	assert.match(ROUTE_CONFIGS["youtube-voting"].routeText, /#3/);
 	assert.equal(
 		SITE_CONFIG.externalUrls.youtubeChannel,
 		"https://www.youtube.com/@amaquinamente",
@@ -156,6 +178,7 @@ test("catalog and roadmap data preserve scope rules and honest defaults", () => 
 		"https://livepix.gg/amaquinamente",
 	);
 	assert.equal(SITE_CONFIG.externalUrls.toolOneVideo, null);
+	assert.equal(SITE_CONFIG.externalUrls.toolTwoVideo, null);
 });
 
 test("normalizeText and filterCatalog handle accent-insensitive search and status tabs", () => {
@@ -164,20 +187,95 @@ test("normalizeText and filterCatalog handle accent-insensitive search and statu
 	const defaultRes = filterCatalog(
 		"",
 		"all",
-		FEATURED_PROJECT,
+		AVAILABLE_PROJECTS,
 		ROADMAP_PROJECTS,
 	);
-	assert.equal(defaultRes.showFeatured, true);
+	assert.deepEqual(
+		defaultRes.matchingAvailable.map((p) => p.id),
+		[1, 2],
+	);
 	assert.equal(defaultRes.showUpcomingInCatalog, false);
 	assert.equal(defaultRes.totalMatches, 10);
+
+	const qrRes = filterCatalog(
+		"qr",
+		"all",
+		AVAILABLE_PROJECTS,
+		ROADMAP_PROJECTS,
+	);
+	assert.deepEqual(
+		qrRes.matchingAvailable.map((p) => p.id),
+		[1],
+	);
+	assert.deepEqual(qrRes.matchingUpcoming, []);
+
+	const excelRes = filterCatalog(
+		"excel",
+		"all",
+		AVAILABLE_PROJECTS,
+		ROADMAP_PROJECTS,
+	);
+	assert.deepEqual(
+		excelRes.matchingAvailable.map((p) => p.id),
+		[2],
+	);
+	assert.deepEqual(
+		excelRes.matchingUpcoming.map((p) => p.id),
+		[9, 10],
+	);
+
+	const planilhaRes = filterCatalog(
+		"planilha",
+		"all",
+		AVAILABLE_PROJECTS,
+		ROADMAP_PROJECTS,
+	);
+	assert.deepEqual(
+		planilhaRes.matchingAvailable.map((p) => p.id),
+		[2],
+	);
+	assert.deepEqual(
+		planilhaRes.matchingUpcoming.map((p) => p.id),
+		[4, 10],
+	);
+
+	const cnpjRes = filterCatalog(
+		"cnpj",
+		"all",
+		AVAILABLE_PROJECTS,
+		ROADMAP_PROJECTS,
+	);
+	assert.deepEqual(
+		cnpjRes.matchingAvailable.map((p) => p.id),
+		[2],
+	);
+	assert.deepEqual(
+		cnpjRes.matchingUpcoming.map((p) => p.id),
+		[6],
+	);
+
+	const nfeRes = filterCatalog(
+		"nfe",
+		"all",
+		AVAILABLE_PROJECTS,
+		ROADMAP_PROJECTS,
+	);
+	assert.deepEqual(
+		nfeRes.matchingAvailable.map((p) => p.id),
+		[2],
+	);
+	assert.deepEqual(
+		nfeRes.matchingUpcoming.map((p) => p.id),
+		[4],
+	);
 
 	const searchRes = filterCatalog(
 		"orcamento",
 		"all",
-		FEATURED_PROJECT,
+		AVAILABLE_PROJECTS,
 		ROADMAP_PROJECTS,
 	);
-	assert.equal(searchRes.showFeatured, false);
+	assert.deepEqual(searchRes.matchingAvailable, []);
 	assert.equal(searchRes.showUpcomingInCatalog, true);
 	assert.deepEqual(
 		searchRes.matchingUpcoming.map((p) => p.id),
@@ -187,31 +285,45 @@ test("normalizeText and filterCatalog handle accent-insensitive search and statu
 	const upcomingRes = filterCatalog(
 		"",
 		"upcoming",
-		FEATURED_PROJECT,
+		AVAILABLE_PROJECTS,
 		ROADMAP_PROJECTS,
 	);
-	assert.equal(upcomingRes.showFeatured, false);
+	assert.deepEqual(upcomingRes.matchingAvailable, []);
 	assert.equal(upcomingRes.showUpcomingInCatalog, true);
-	assert.equal(upcomingRes.matchingUpcoming.length, 9);
+	assert.equal(upcomingRes.matchingUpcoming.length, 8);
 
 	const emptyRes = filterCatalog(
 		"inexistente999",
 		"all",
-		FEATURED_PROJECT,
+		AVAILABLE_PROJECTS,
 		ROADMAP_PROJECTS,
 	);
 	assert.equal(emptyRes.totalMatches, 0);
 });
 
-test("filterRoadmap partitions launch wave and backlog accurately", () => {
-	assert.equal(filterRoadmap("all", ROADMAP_PROJECTS).filtered.length, 9);
+test("filterRoadmap partitions launch wave and backlog accurately with dynamic labels", () => {
+	const all = filterRoadmap("all", ROADMAP_PROJECTS);
+	assert.equal(all.filtered.length, 8);
+	assert.equal(all.countLabel, "Exibindo 8 projetos mapeados (#3 a #10)");
+
+	const launch = filterRoadmap("launch", ROADMAP_PROJECTS);
 	assert.deepEqual(
-		filterRoadmap("launch", ROADMAP_PROJECTS).filtered.map((p) => p.id),
-		[2, 3, 4],
+		launch.filtered.map((p) => p.id),
+		[3, 4],
 	);
+	assert.equal(
+		launch.countLabel,
+		"Exibindo 2 projetos da Onda de Lançamento (#3 a #4)",
+	);
+
+	const backlog = filterRoadmap("backlog", ROADMAP_PROJECTS);
 	assert.deepEqual(
-		filterRoadmap("backlog", ROADMAP_PROJECTS).filtered.map((p) => p.id),
+		backlog.filtered.map((p) => p.id),
 		[5, 6, 7, 8, 9, 10],
+	);
+	assert.equal(
+		backlog.countLabel,
+		"Exibindo 6 projetos do Backlog Inicial (#5 a #10)",
 	);
 });
 
@@ -310,18 +422,35 @@ test("resolveSupportSummary enforces positive BRL and anonymous-by-default priva
 	assert.match(optInNamed.recognitionSummary, /"Fernanda Lima"/);
 });
 
-test("subpath Tool #1 URL resolution and SW scope guard avoid sibling hijacking", () => {
-	assert.equal(
-		resolveSiblingToolUrl("https://example.com/", "../qr-estatico-permanente/"),
-		"https://example.com/qr-estatico-permanente/",
-	);
-	assert.equal(
-		resolveSiblingToolUrl(
-			"https://example.com/a-maquina-mente-hub/",
-			"../qr-estatico-permanente/",
-		),
-		"https://example.com/qr-estatico-permanente/",
-	);
+test("subpath sibling tool URL resolution and SW scope guard avoid hijacking", () => {
+	for (const rel of [
+		"../qr-estatico-permanente/",
+		"../corretor-planilha-excel/",
+	]) {
+		const slug = rel.slice(3);
+		assert.equal(
+			resolveSiblingToolUrl("https://example.com/", rel),
+			`https://example.com/${slug}`,
+		);
+		assert.equal(
+			resolveSiblingToolUrl("https://example.com/a-maquina-mente-hub/", rel),
+			`https://example.com/${slug}`,
+		);
+		assert.equal(
+			isHubScopedNavigation(
+				`https://example.com/${slug}`,
+				"https://example.com/",
+			),
+			false,
+		);
+		assert.equal(
+			isHubScopedNavigation(
+				`https://example.com/a-maquina-mente-hub/${slug}`,
+				"https://example.com/a-maquina-mente-hub/",
+			),
+			false,
+		);
+	}
 
 	assert.equal(
 		isHubScopedNavigation("https://example.com/", "https://example.com/"),
@@ -347,19 +476,5 @@ test("subpath Tool #1 URL resolution and SW scope guard avoid sibling hijacking"
 			"https://example.com/a-maquina-mente-hub/",
 		),
 		true,
-	);
-	assert.equal(
-		isHubScopedNavigation(
-			"https://example.com/qr-estatico-permanente/",
-			"https://example.com/",
-		),
-		false,
-	);
-	assert.equal(
-		isHubScopedNavigation(
-			"https://example.com/a-maquina-mente-hub/qr-estatico-permanente/",
-			"https://example.com/a-maquina-mente-hub/",
-		),
-		false,
 	);
 });

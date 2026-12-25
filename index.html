@@ -121,6 +121,7 @@
         </div>
       </div>
 
+      <div class="featured-cards-stack">
       <!-- Featured Launch Card (#1 — Disponível agora) -->
       <article id="featured-tool-card" class="card featured-launch-card" aria-labelledby="featured-tool-title">
         <div class="featured-grid">
@@ -251,6 +252,137 @@
         </div>
       </article>
 
+      <!-- Featured Launch Card (#2 — Disponível agora) -->
+      <article id="featured-tool-card-2" class="card featured-launch-card" aria-labelledby="featured-tool-title-2">
+        <div class="featured-grid">
+          <div class="featured-main">
+            <div class="pill-row">
+              <span class="status-pill status-pill--ok"><span class="status-dot" aria-hidden="true"></span>Disponível agora</span>
+              <span class="status-pill">100% Offline no Navegador</span>
+              <span class="status-pill">Código Aberto (MIT)</span>
+              <span class="status-pill">Zero Upload</span>
+            </div>
+
+            <div class="featured-title-row">
+              <span class="project-id-tag">#2</span>
+              <h3 id="featured-tool-title-2" class="featured-title">Corretor de Planilhas Quebradas no Excel</h3>
+            </div>
+
+            <p class="featured-summary">
+              Corrige acentos corrompidos (como <code>AÃ§Ã£o</code>), colunas fora de lugar, zeros à esquerda em <strong>CPF</strong>, <strong>CNPJ</strong> e <strong>CEP</strong> e chaves <strong>NF-e</strong> de 44 dígitos contra <code>3,52E+43</code> ao abrir no Excel. Gera arquivo <code>.xlsx</code> localmente com travamento explícito de tipos — sem enviar seus dados para servidores e sem depender de configurações globais do Windows.
+            </p>
+
+            <div class="featured-actions">
+              <a
+                id="open-tool-2-link"
+                href="../corretor-planilha-excel/"
+                class="btn btn-primary"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+                Abrir ferramenta
+              </a>
+
+              <a
+                id="github-tool-2-link"
+                href="https://github.com/amaquinamente/corretor-planilha-excel"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+                Ver código no GitHub
+              </a>
+
+              <button
+                type="button"
+                class="btn"
+                data-route-modal="video-tool-2"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                Assistir ao vídeo do projeto
+              </button>
+            </div>
+
+            <!-- Expandable "Como usar sem instalar" Accordion -->
+            <div class="howto-accordion">
+              <button
+                type="button"
+                id="howto-toggle-btn-2"
+                class="howto-trigger"
+                aria-expanded="false"
+                aria-controls="howto-panel-2"
+              >
+                <span class="howto-trigger-left">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                  </svg>
+                  Como usar sem instalar (3 passos rápidos)
+                </span>
+                <svg class="howto-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div id="howto-panel-2" class="howto-panel" hidden>
+                <ol class="howto-steps">
+                  <li class="howto-step">
+                    <span class="step-badge" aria-hidden="true">1</span>
+                    <div><strong>Selecione o arquivo original exportado:</strong> use sempre o relatório original baixado do sistema (antes de salvar por cima no Excel, pois dígitos já cortados em <span class="inline-code">3,52E+43</span> não podem ser recuperados).</div>
+                  </li>
+                  <li class="howto-step">
+                    <span class="step-badge" aria-hidden="true">2</span>
+                    <div><strong>Confira prévia e alertas:</strong> o corretor detecta codificação, separador e colunas sensíveis, sinalizando datas ambíguas, linhas de título e textos iniciados por sinais de fórmula.</div>
+                  </li>
+                  <li class="howto-step">
+                    <span class="step-badge" aria-hidden="true">3</span>
+                    <div><strong>Baixe a planilha corrigida em <span class="inline-code">.xlsx</span>:</strong> exporte localmente com texto protegido (<span class="inline-code">@</span>) e números preservados — pronta para abrir direto no Excel, mesmo offline.</div>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Platen: Technical Specification Sheet -->
+          <div class="featured-platen">
+            <div class="spec-sheet-paper" aria-label="Ficha técnica resumida do Projeto 2">
+              <div class="spec-sheet-header">
+                <span class="spec-sheet-label">Ficha Técnica · Unidade #2</span>
+                <span class="spec-route-chip">../corretor-planilha-excel/</span>
+              </div>
+              <div class="spec-list">
+                <div class="spec-row">
+                  <span class="spec-term">Arquivos de entrada aceitos</span>
+                  <span class="spec-val">Relatórios delimitados (.csv · .txt · .tsv) em UTF-8, Windows-1252 ou UTF-16</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-term">Saída gerada localmente</span>
+                  <span class="spec-val">Pasta de trabalho .xlsx (OOXML) com colunas protegidas como texto (@)</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-term">Identificadores e validação</span>
+                  <span class="spec-val">CPF · CNPJ (numérico e alfanumérico) · CEP · Chaves NF-e/DF-e de 44 dígitos</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-term">Privacidade e execução</span>
+                  <span class="spec-val">100% no navegador via Web Worker local · Zero upload · Zero conta</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+      </div>
+
       <!-- Filtered Upcoming Matches Container (Appears when searching keywords or filtering "Em breve") -->
       <div id="catalog-upcoming-matches" class="catalog-roadmap-matches" hidden>
         <div class="catalog-matches-header">
@@ -284,18 +416,18 @@
 
         <!-- Recessed Wave Filter Controls -->
         <div class="segmented-bar" role="group" aria-label="Filtrar ondas da Agenda Pública">
-          <button type="button" class="segmented-btn" data-wave-filter="all" aria-pressed="true">Todos (9 próximos)</button>
-          <button type="button" class="segmented-btn" data-wave-filter="launch" aria-pressed="false">Onda de Lançamento (#2–#4)</button>
+          <button type="button" class="segmented-btn" data-wave-filter="all" aria-pressed="true">Todos (8 próximos)</button>
+          <button type="button" class="segmented-btn" data-wave-filter="launch" aria-pressed="false">Onda de Lançamento (#3–#4)</button>
           <button type="button" class="segmented-btn" data-wave-filter="backlog" aria-pressed="false">Backlog Inicial (#5–#10)</button>
         </div>
       </div>
 
       <div class="roadmap-meta-bar">
-        <span id="roadmap-count-label" class="roadmap-count-note">Exibindo 9 projetos mapeados (#2 a #10)</span>
+        <span id="roadmap-count-label" class="roadmap-count-note">Exibindo 8 projetos mapeados (#3 a #10)</span>
         <span class="roadmap-count-note">Clique em “Votar neste problema” em qualquer cartão para preparar seu voto</span>
       </div>
 
-      <!-- Dynamic Roadmap Grid (#2 to #10) -->
+      <!-- Dynamic Roadmap Grid (#3 to #10) -->
       <div id="roadmap-cards-grid" class="roadmap-grid" aria-live="polite"></div>
 
       <!-- Audience Voting & Scope Boundary Callout -->
@@ -313,7 +445,7 @@
                 Problemas recorrentes de alta demanda, escolhidos pelos votos nos comentários do YouTube e na comunidade do Telegram, entregues em código aberto e sem custo.
               </p>
               <ul class="boundary-points">
-                <li>Qualquer pessoa pode sugerir gargalos reais ou votar nos projetos <strong>#2 a #10</strong>.</li>
+                <li>Qualquer pessoa pode sugerir gargalos reais ou votar nos projetos <strong>#3 a #10</strong>.</li>
                 <li>Entregue sob licença MIT, sem bloqueio pago e sem captura de dados.</li>
               </ul>
             </div>

@@ -691,7 +691,13 @@ main {
 	background: var(--border-subtle);
 }
 
-/* Featured Launch Card (#1) */
+/* Featured Launch Cards (#1, #2, ...) */
+.featured-cards-stack {
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+}
+
 .featured-launch-card {
 	overflow: hidden;
 }

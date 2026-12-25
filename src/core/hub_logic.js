@@ -11,19 +11,33 @@ export function normalizeText(str) {
 		.trim();
 }
 
+function formatCodeRange(items) {
+	if (items.length === 0) return "";
+	const first = items[0].code;
+	const last = items[items.length - 1].code;
+	return first === last ? first : `${first} a ${last}`;
+}
+
 export function filterCatalog(
 	rawQuery,
 	status,
-	featuredProject,
+	availableProjects,
 	roadmapProjects,
 ) {
 	const query = normalizeText(rawQuery);
-	const featuredSearchText = normalizeText(
-		`${featuredProject.code} ${featuredProject.title} ${featuredProject.keywords}`,
-	);
-	const featuredMatchesStatus = status === "all" || status === "available";
-	const featuredMatchesQuery = !query || featuredSearchText.includes(query);
-	const showFeatured = featuredMatchesStatus && featuredMatchesQuery;
+	const availableList = Array.isArray(availableProjects)
+		? availableProjects
+		: [];
+	let matchingAvailable = [];
+	if (status === "all" || status === "available") {
+		matchingAvailable = availableList.filter((proj) => {
+			if (!query) return true;
+			const haystack = normalizeText(
+				`${proj.code} ${proj.title} ${proj.summary || ""} ${proj.keywords}`,
+			);
+			return haystack.includes(query);
+		});
+	}
 
 	let matchingUpcoming = [];
 	if (status === "all" || status === "upcoming") {
@@ -38,11 +52,11 @@ export function filterCatalog(
 
 	const showUpcomingInCatalog =
 		(status === "upcoming" || query.length > 0) && matchingUpcoming.length > 0;
-	const totalMatches = (showFeatured ? 1 : 0) + matchingUpcoming.length;
+	const totalMatches = matchingAvailable.length + matchingUpcoming.length;
 
 	return {
 		query,
-		showFeatured,
+		matchingAvailable,
 		matchingUpcoming,
 		showUpcomingInCatalog,
 		totalMatches,
@@ -55,11 +69,17 @@ export function filterRoadmap(wave, roadmapProjects) {
 		return item.wave === wave;
 	});
 
-	let countLabel = "Exibindo 9 projetos mapeados (#2 a #10)";
+	const count = filtered.length;
+	const range = formatCodeRange(filtered);
+	const plural = count === 1 ? "projeto" : "projetos";
+	let countLabel = `Exibindo ${count} ${plural} mapeados (${range})`;
 	if (wave === "launch") {
-		countLabel = "Exibindo 3 projetos da Onda de Lançamento (#2 a #4)";
+		countLabel = `Exibindo ${count} ${plural} da Onda de Lançamento (${range})`;
 	} else if (wave === "backlog") {
-		countLabel = "Exibindo 6 projetos do Backlog Inicial (#5 a #10)";
+		countLabel = `Exibindo ${count} ${plural} do Backlog Inicial (${range})`;
+	}
+	if (count === 0) {
+		countLabel = "Nenhum projeto nesta onda";
 	}
 
 	return { filtered, countLabel };

@@ -1,4 +1,4 @@
-import { FEATURED_PROJECT, ROADMAP_PROJECTS } from "../data/hub_data.js";
+import { AVAILABLE_PROJECTS, ROADMAP_PROJECTS } from "../data/hub_data.js";
 import { filterCatalog, filterRoadmap } from "../core/hub_logic.js";
 import { createEl, syncPressedGroup } from "./dom_utils.js";
 
@@ -42,16 +42,18 @@ function createRoadmapCardElement(item) {
 	return article;
 }
 
-function initAccordion() {
-	const howtoBtn = document.getElementById("howto-toggle-btn");
-	const howtoPanel = document.getElementById("howto-panel-1");
-	if (!howtoBtn || !howtoPanel) return;
+function initAccordions() {
+	for (const howtoBtn of document.querySelectorAll(".howto-trigger")) {
+		const panelId = howtoBtn.getAttribute("aria-controls");
+		const howtoPanel = panelId ? document.getElementById(panelId) : null;
+		if (!howtoPanel) continue;
 
-	howtoBtn.addEventListener("click", () => {
-		const expanded = howtoBtn.getAttribute("aria-expanded") === "true";
-		howtoBtn.setAttribute("aria-expanded", expanded ? "false" : "true");
-		howtoPanel.hidden = expanded;
-	});
+		howtoBtn.addEventListener("click", () => {
+			const expanded = howtoBtn.getAttribute("aria-expanded") === "true";
+			howtoBtn.setAttribute("aria-expanded", expanded ? "false" : "true");
+			howtoPanel.hidden = expanded;
+		});
+	}
 }
 
 function updateUpcomingMatches(result, wrap, grid, label) {
@@ -73,14 +75,17 @@ function updateUpcomingMatches(result, wrap, grid, label) {
 }
 
 export function initCatalogAndRoadmap() {
-	initAccordion();
+	initAccordions();
 
 	const searchInput = document.getElementById("catalog-search-input");
 	const searchClearBtn = document.getElementById("catalog-search-clear");
 	const statusButtons = Array.from(
 		document.querySelectorAll("[data-catalog-status]"),
 	);
-	const featuredCard = document.getElementById("featured-tool-card");
+	const availableCards = AVAILABLE_PROJECTS.map((proj) => ({
+		id: proj.id,
+		el: document.getElementById(proj.cardId),
+	}));
 	const upcomingWrap = document.getElementById("catalog-upcoming-matches");
 	const upcomingLabel = document.getElementById(
 		"catalog-upcoming-matches-label",
@@ -96,10 +101,13 @@ export function initCatalogAndRoadmap() {
 		const result = filterCatalog(
 			rawQuery,
 			currentStatus,
-			FEATURED_PROJECT,
+			AVAILABLE_PROJECTS,
 			ROADMAP_PROJECTS,
 		);
-		if (featuredCard) featuredCard.hidden = !result.showFeatured;
+		const visibleIds = new Set(result.matchingAvailable.map((p) => p.id));
+		for (const card of availableCards) {
+			if (card.el) card.el.hidden = !visibleIds.has(card.id);
+		}
 		updateUpcomingMatches(result, upcomingWrap, upcomingGrid, upcomingLabel);
 		if (emptyState) emptyState.hidden = result.totalMatches > 0;
 	};

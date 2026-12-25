@@ -6,14 +6,19 @@
  */
 
 const TOOL_ONE_RELATIVE_PATH = "../qr-estatico-permanente/";
+const TOOL_TWO_RELATIVE_PATH = "../corretor-planilha-excel/";
 
 export const SITE_CONFIG = {
 	brandName: "A Máquina Mente",
 	toolOneRelativePath: TOOL_ONE_RELATIVE_PATH,
+	toolTwoRelativePath: TOOL_TWO_RELATIVE_PATH,
 	externalUrls: {
 		toolOneLive: TOOL_ONE_RELATIVE_PATH,
 		toolOneRepo: "https://github.com/amaquinamente/qr-estatico-permanente",
 		toolOneVideo: null,
+		toolTwoLive: TOOL_TWO_RELATIVE_PATH,
+		toolTwoRepo: "https://github.com/amaquinamente/corretor-planilha-excel",
+		toolTwoVideo: null,
 		hubRepo: "https://github.com/amaquinamente/amaquinamente.github.io",
 		youtubeChannel: "https://www.youtube.com/@amaquinamente",
 		telegramCommunity: "https://t.me/amaquinamente",
@@ -45,29 +50,36 @@ export const ANCHORING_METRICS = {
 export const SUPPORT_CONFIRMATION_NOTE =
 	"O apoio voluntário via Pix é processado na página oficial da A Máquina Mente no LivePix, sem exigir conta ou expor dados pessoais.";
 
-export const FEATURED_PROJECT = {
-	id: 1,
-	code: "#1",
-	status: "available",
-	title: "Gerador Permanente de QR Code Estático (Sem PIX)",
-	routePath: SITE_CONFIG.toolOneRelativePath,
-	keywords:
-		"qr code estatico permanente sem pix url whatsapp wi-fi wifi vcard cartao visita texto simples svg png pdf grafica impressao iso 18004 offline navegador",
-};
-
-export const ROADMAP_PROJECTS = [
+export const AVAILABLE_PROJECTS = [
+	{
+		id: 1,
+		code: "#1",
+		status: "available",
+		cardId: "featured-tool-card",
+		title: "Gerador Permanente de QR Code Estático (Sem PIX)",
+		routePath: SITE_CONFIG.toolOneRelativePath,
+		repoUrl: SITE_CONFIG.externalUrls.toolOneRepo,
+		summary:
+			"Gera códigos QR estáticos que gravam o destino final diretamente na imagem segundo a norma ISO/IEC 18004 (URL, WhatsApp, Wi-Fi, vCard 3.0 e Texto Simples). Inclui verificação automática de segurança para impressão e exportação vetorial em SVG, PNG e PDF — sem propagandas e sem servidores intermediários.",
+		keywords:
+			"qr code estatico permanente sem pix url whatsapp wi-fi wifi vcard cartao visita texto simples svg png pdf grafica impressao iso 18004 offline navegador",
+	},
 	{
 		id: 2,
 		code: "#2",
-		wave: "launch",
-		waveLabel: "Onda de Lançamento",
-		platform: "Navegador (Offline)",
+		status: "available",
+		cardId: "featured-tool-card-2",
 		title: "Corretor de Planilhas Quebradas no Excel",
-		description:
-			"Corrige acentos corrompidos (como Ã§Ã£o), colunas fora de lugar e números longos de CPF, CNPJ e chaves de NF-e que viram 3,52E+43 ao abrir no Excel — processado 100% offline no navegador.",
+		routePath: SITE_CONFIG.toolTwoRelativePath,
+		repoUrl: SITE_CONFIG.externalUrls.toolTwoRepo,
+		summary:
+			"Corrige acentos corrompidos (como AÃ§Ã£o), colunas fora de lugar, zeros à esquerda em CPF, CNPJ e CEP e chaves NF-e de 44 dígitos contra 3,52E+43 ao abrir no Excel. Gera arquivo .xlsx local com travamento explícito de tipos — 100% offline no navegador e sem upload.",
 		keywords:
-			"planilhas quebradas excel acentos corrompidos cpf cnpj chave nfe notacao cientifica separador colunas csv navegador offline",
+			"planilhas quebradas excel acentos corrompidos mojibake cpf cnpj cep chave nfe dfe 44 digitos notacao cientifica separador colunas csv txt tsv xlsx navegador offline",
 	},
+];
+
+export const ROADMAP_PROJECTS = [
 	{
 		id: 3,
 		code: "#3",
@@ -207,15 +219,29 @@ export const ROUTE_CONFIGS = {
 		actionLabel: "Abrir canal no YouTube",
 		note: "Assim que o Episódio #1 for publicado, o link direto substituirá o atalho do canal.",
 	},
+	"video-tool-2": {
+		title: "Vídeo de Demonstração e Votação no Canal",
+		badge: "Em produção",
+		description:
+			"O vídeo oficial da Ferramenta #2 ainda está em produção. Acompanhe o canal oficial da A Máquina Mente no YouTube para assistir à demonstração e votar nos próximos itens da fila aberta.",
+		routeText: SITE_CONFIG.externalUrls.youtubeChannel,
+		copyValue: "Quero votar na próxima ferramenta aberta da A Máquina Mente!",
+		copyButtonLabel: "Copiar lembrete de voto",
+		actionUrl:
+			SITE_CONFIG.externalUrls.toolTwoVideo ||
+			SITE_CONFIG.externalUrls.youtubeChannel,
+		actionLabel: "Abrir canal no YouTube",
+		note: "Assim que o vídeo da Ferramenta #2 for publicado, o link direto substituirá o atalho do canal.",
+	},
 	"youtube-voting": {
 		title: "Como Votar pela Fila Pública no YouTube",
 		badge: "Votação Coletiva",
 		description:
-			"Para ajudar a definir qual ferramenta gratuita sobe na fila de produção, comente nos vídeos do canal informando o número do projeto (#2 a #10) e o impacto prático no seu trabalho.",
+			"Para ajudar a definir qual ferramenta gratuita sobe na fila de produção, comente nos vídeos do canal informando o número do projeto (#3 a #10) e o impacto prático no seu trabalho.",
 		routeText:
-			'Modelo sugerido: "Voto no #2 (Corretor de Planilhas Quebradas no Excel) — enfrento esse problema toda semana."',
+			'Modelo sugerido: "Voto no #3 (Estúdio Offline em Lote para Fotos de Produto) — enfrento esse problema toda semana."',
 		copyValue:
-			"Voto no #2 (Corretor de Planilhas Quebradas no Excel) — enfrento esse problema toda semana.",
+			"Voto no #3 (Estúdio Offline em Lote para Fotos de Produto) — enfrento esse problema toda semana.",
 		copyButtonLabel: "Copiar modelo de comentário",
 		actionUrl: SITE_CONFIG.externalUrls.youtubeChannel,
 		actionLabel: "Abrir canal no YouTube",
